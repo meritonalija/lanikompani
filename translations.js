@@ -1,4 +1,10 @@
 const english = {
+  install_kicker: "THE INSTALLATION PROCESS",
+  install_heading: "Precision at every step.",
+  install_intro: "Follow the installation of windows and aluminium shutters, from positioning the frame to sealing, glazing and the finished result.",
+  install_badge: "CONTINUOUS 3D VISUALIZATION",
+  install_note: "Illustrative 3D installation sequence, not a recording of an actual project. Fixings, sealing materials, dimensions and installation methods depend on the selected system and project.",
+  install_loading: "Loading the 3D installation…",
   studio_finish: "ANTHRACITE",
   facade_kicker: "GLASS · ALUMINIUM",
   facade_heading: "Structural facades",
