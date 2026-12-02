@@ -13,6 +13,8 @@
     <link rel="icon" href="images/logo.png" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="profile-studio.css" />
+    <link rel="stylesheet" href="installation-demo.css" />
+    <script type="module" src="installation-demo.js"></script>
     <script type="module" src="profile-studio.js"></script>
     <script src="translations.js" defer=""></script>
     <script src="profiles-data.js" defer=""></script>
@@ -127,6 +129,33 @@
             src="images/logo_kommerling_white.png"
             alt="Kömmerling"
           /><img src="images/logo_asistal_white.png" alt="Asistal" />
+        </div>
+      </section>
+      <section class="installation-demo" id="installation-demo" aria-labelledby="installation-heading">
+        <div class="installation-wrap">
+          <div class="installation-intro">
+            <div>
+              <span class="eyebrow" data-i18n="install_kicker">PROCESI I MONTIMIT</span>
+              <h2 id="installation-heading" data-i18n="install_heading">Saktësi në çdo hap.</h2>
+            </div>
+            <p data-i18n="install_intro">Ndiqni procesin e montimit të dritareve dhe roletave të aluminit, nga vendosja e kornizës deri te izolimi, xhami dhe rezultati përfundimtar.</p>
+          </div>
+          <div class="installation-card">
+            <div class="installation-view">
+              <div class="installation-badge" data-i18n="install_badge">VIZUALIZIM I VAZHDUESHËM 3D</div>
+              <p class="installation-status" data-i18n="install_loading">Duke ngarkuar montimin 3D…</p>
+              <noscript><p class="installation-status">Aktivizoni JavaScript për animacionin 3D.</p></noscript>
+            </div>
+            <div class="installation-caption">
+              <span class="installation-step">01 / 08</span>
+              <div><h3 class="installation-stage-title">Hapësira e përgatitur</h3><p class="installation-stage-desc">Hapësira e murit para vendosjes së dritares.</p></div>
+            </div>
+            <div class="installation-controls">
+              <button class="installation-play" type="button" aria-pressed="true">Ndalo</button>
+              <input type="range" min="0" max="28" step=".05" value="0" aria-label="Ecuria e montimit" />
+            </div>
+          </div>
+          <p class="installation-note" data-i18n="install_note">Proces ilustrues 3D, jo xhirim i një projekti real. Fiksimi, materialet izoluese, përmasat dhe mënyra e montimit varen nga sistemi dhe projekti konkret.</p>
         </div>
       </section>
       <section class="profile-catalog section-pad" id="profilet">
