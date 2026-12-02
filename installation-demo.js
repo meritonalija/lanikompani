@@ -1,11 +1,13 @@
 import * as T from './vendor/three/three.module.min.js';
 
 const host=document.querySelector('#installation-demo');
-if(host) init(host).catch(err=>{
+function loadDemo(){init(host).catch(err=>{
   console.warn('Installation visualization:',err);
   host.classList.add('installation-unavailable');
+  host.querySelector('.installation-controls').hidden=true;
   host.querySelector('.installation-status').textContent=document.documentElement.lang==='en'?'3D preview unavailable on this device.':'Pamja 3D nuk është e disponueshme në këtë pajisje.';
-});
+});}
+if(host){const lazy=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){lazy.disconnect();loadDemo();}},{rootMargin:'240px'});lazy.observe(host);}
 async function init(root){
   const view=root.querySelector('.installation-view');
   const status=root.querySelector('.installation-status');
@@ -190,7 +192,7 @@ async function init(root){
     // Slats are fed from the cassette into the guides, then retract halfway for the final view.
     const down=ease(t,20.15,22.15),up=ease(t,23.0,24.6),length=b.count*(down-.58*up);
     for(let i=0;i<b.count;i++){
-      const sl=b.slatArray[i];sl.visible=length>i+.05;sl.position.y=b.top-(i+.5)*b.slatH;
+      const sl=b.slatArray[i];sl.visible=length>i+.05;sl.position.y=b.top-(length-i-.5)*b.slatH;
     }
     b.bottomBar.visible=length>.15;b.bottomBar.position.y=b.top-length*b.slatH-.018;
   }
