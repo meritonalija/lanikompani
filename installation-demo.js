@@ -179,72 +179,19 @@ function pose(t,part){
 const root = document.getElementById('installation-demo');
 const select = q => root.querySelector(q);
 const pin = select('.lk-cut'), canvas = select('canvas'), model = select('.lk-model');
-const dimensions = [...root.querySelectorAll('.lk-dim g')];
-const rail = select('.lk-rail i'), count = select('.lk-index');
-const heading = select('#installation-heading'), description = select('.lk-copy p');
+const pageProgress = document.querySelector('.scroll-progress');
+if(pageProgress){
+  // Keep the page-wide indicator out of the product presentation.
+  new IntersectionObserver(([entry])=>{ pageProgress.hidden=entry.isIntersecting; }).observe(root);
+}
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const labels = {
-  sq: [
-    ['Çeliku përforcues', 'Brenda kornizës vendoset një tub çeliku. Krahu i dritares ka përforcim në formë U.'],
-    ['Korniza dhe krahu', 'Kur dritarja mbyllet, tri gomina izolojnë hapësirën mes kornizës dhe krahut.'],
-    ['Xhami trefish', 'Tri fletë xhami nga 4 mm dhe dy hapësira nga 16 mm formojnë paketën prej 44 mm.'],
-    ['Fiksimi i xhamit', 'Shiriti mbajtës vendoset nga brenda dhe e fikson xhamin mes dy gominave.'],
-    ['Prerja e profilit', 'Korniza ka thellësi 82 mm. Në prerje shihen dhomat e PVC-së rreth përforcimit prej çeliku.']
-  ],
-  en: [
-    ['Steel reinforcement','A closed steel section slides into the frame. A U-shaped section reinforces the opening sash.'],
-    ['Frame and sash','When the window closes, three gaskets seal the gap between the frame and the sash.'],
-    ['Triple glazing','Each pane is 4 mm thick. Two 16 mm spacers keep the three panes an equal distance apart.'],
-    ['Securing the glass','The 44 mm unit sits in the sash. A glazing bead on the inside holds the glass between two gaskets.'],
-    ['Profile cross-section','The frame is 82 mm deep. The cut ends reveal the PVC chambers surrounding the steel reinforcement.']
-  ]
-};
-let index=-1, active=false, inView=false, loading=false, failed=false;
+let active=false, inView=false, loading=false, failed=false;
 let render, frame=0, progress=NaN, wanted=0, previous=0, forceDraw=true;
-const english=()=>document.documentElement.lang==='en';
-function writeStage(stage){
-  if(index===stage)return;
-  const next=labels[english()?'en':'sq'][stage];
-  count.textContent=active?'0'+(stage+1)+' / 05':'';
-  heading.textContent=next[0];
-  description.textContent=next[1];
-  if(index>=0 && active && !reduce.matches && heading.animate){
-    for(const el of [heading,description]){
-      el.getAnimations().forEach(a=>a.cancel());
-      el.animate([{opacity:.67,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:210,easing:'ease-out'});
-    }
-  }
-  index=stage;
-}
+let width=0, height=0;
 function language(){
-  index=-1;
-  select('.lk-system').textContent=english()?'82 MM PVC PROFILE':'PROFIL PVC 82 MM';
-  select('img').alt=english()?'Cross-section of a triple-glazed PVC window':'Prerja e një dritareje PVC me tri fletë xhami';
-  writeStage(active ? (Number.isFinite(progress)?chapter(progress):0) : 4);
-}
-const chapter=t=>t<.233?0:t<.43?1:t<.655?2:t<.874?3:4;
-function dimension(g,a,b,above,opacity,high){
-  g.style.opacity=opacity;
-  if(opacity===0)return;
-  const sign=above?-1:1;
-  let y=(above?Math.min(a[1],b[1],high):Math.max(a[1],b[1]))+sign*12;
-  y=Math.max(19,Math.min(height-20,y));
-  const [p,label]=g.children;
-  p.setAttribute('d',`M${a[0]},${a[1]+sign*4}V${y+sign*4}M${a[0]},${y}H${b[0]}M${b[0]},${b[1]+sign*4}V${y+sign*4}`);
-  label.setAttribute('x',(a[0]+b[0])/2);
-  label.setAttribute('y',y+(above?-8:17));
-}
-let width=0,height=0,lastInset=-1;
-function overlay(t,cam,size){
-    function screen(x,y,z){
-      const p=[x-cam.center[0],y-cam.center[1],z-cam.center[2]];
-      const dot=q=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
-      const s=size/(1-dot(cam.eye)/1600);
-      return [width/2+dot(cam.right)*s,height/2-dot(cam.up)*s];
-    }
-    dimension(dimensions[0],screen(71,-176.5,-61),screen(71,-176.5,21),false,step(t,.285,.33)*(1-step(t,.42,.475))+step(t,.892,.958));
-    const [dx,dy,dz]=pose(t,parts[21]);
-    dimension(dimensions[1],screen(71+dx,77.5+dy,-22+dz),screen(71+dx,77.5+dy,22+dz),true,step(t,.665,.715),screen(-70+dx,77.5+dy,22+dz)[1]);
+  select('img').alt=document.documentElement.lang==='en'
+    ? 'Cross-section of a triple-glazed PVC window'
+    : 'Prerja e një dritareje PVC me tri fletë xhami';
 }
 // On browsers without WebGL, scrub through the same camera and assembly.
 // Decode just the requested transparent view. There is no player or timer.
@@ -289,7 +236,6 @@ function lightRenderer(){
           ctx.setTransform(sheet.width/width,0,0,sheet.height/height,0,0);
           ctx.clearRect(0,0,width,height);
           ctx.drawImage(img,(width-side)/2,(height-side)/2,side,side);
-          overlay(t,cam,size);
           if(active)root.classList.add('lk-ready');
           last=id;
         }finally{URL.revokeObjectURL(url)}
@@ -358,7 +304,6 @@ function graphics(gl,bytes){
     for(const p of panes)draw(p,t);
     gl.disable(gl.BLEND);
     gl.depthMask(true);
-    overlay(t,cam,size);
     root.classList.add('lk-ready');
   }
   return paint;
@@ -378,24 +323,14 @@ function resize(){
 function update(time){
   frame=0;
   if(!active||!inView)return;
-  const top=root.getBoundingClientRect().top;
-  // Keep both the headline and the complete sample visible below the header.
-  const inset=Math.min(96,Math.max(0,Math.round(top)));
-  if(inset!==lastInset){
-    pin.style.setProperty('--top-offset',inset+'px');
-    lastInset=inset;
-  }
-  root.classList.toggle('lk-details',top < -12);
-  wanted=Math.max(0,Math.min(1,-top/Math.max(1,root.offsetHeight-pin.offsetHeight)));
+  // The stage centres itself once the navigation scrolls away.
+  const offset=pin.offsetTop;
+  wanted=Math.max(0,Math.min(1,offset/Math.max(1,root.offsetHeight-pin.offsetHeight)));
   const dt=Math.max(1,time-previous); previous=time;
   const old=progress;
   progress=(!Number.isFinite(old)||dt>85||Math.abs(old-wanted)>.23)?wanted:old+(wanted-old)*(1-Math.exp(-dt/32));
   if(Math.abs(progress-wanted)<.00024)progress=wanted;
   if(progress!==old||forceDraw){
-    writeStage(chapter(progress));
-    const boundaries=[0,.233,.43,.655,.874,1];
-    const fraction=(progress-boundaries[index])/(boundaries[index+1]-boundaries[index]);
-    rail.style.transform='scaleX('+Math.max(.025,(index+fraction)/5)+')';
     if(render&&width&&height){
       render(progress);
       forceDraw=false;
@@ -408,12 +343,6 @@ function configure(){
   root.classList.toggle('lk-motion',active);
   root.classList.toggle('lk-ready',!!(active&&render));
   select('img').src=active?'corner-82-start.webp':'corner-82.webp';
-  if(!active){
-    root.classList.remove('lk-details');
-    pin.style.removeProperty('--top-offset');
-    lastInset=-1;
-    rail.style.transform='';
-  }
   forceDraw=true;
   progress=NaN;
   language();

@@ -12,10 +12,9 @@
     <meta name="theme-color" content="#11191f" />
     <link rel="icon" href="images/logo.png" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="profile-studio.css" />
-    <link rel="stylesheet" href="installation-demo.css?v=82hero" />
-    <script type="module" src="installation-demo.js?v=82hero"></script>
-    <script src="translations.js" defer=""></script>
+    <link rel="stylesheet" href="installation-demo.css?v=intro82" />
+    <script type="module" src="installation-demo.js?v=intro82"></script>
+    <script src="translations.js?v=intro82" defer=""></script>
     <script src="profiles-data.js" defer=""></script>
     <script src="profile-view.js" defer=""></script>
     <script src="catalog.js" defer=""></script>
@@ -61,81 +60,37 @@
     <main id="main">
       <section id="ballina" aria-labelledby="hero-title">
         <div id="installation-demo">
-          <div class="hero hero-studio lk-cut">
-            <div class="lk-left">
-              <div class="lk-stack">
-                <div class="hero-copy hero-intro">
-                  <div class="hero-intro-top">
-                    <span class="eyebrow" data-i18n="hero_eyebrow">DYER / DRITARE / FASADA</span>
-                    <span class="hero-location">Orizare · Likovë</span>
-                  </div>
-                  <h1 id="hero-title" data-i18n="hero_heading" data-i18n-html="true">
-                    E gjitha nis<br />nga <span>detaji.</span>
-                  </h1>
-                  <p data-i18n="hero_desc">
-                    Profili, xhami dhe montimi. Tri pjesë të një zgjidhjeje të menduar
-                    për hapësirën tuaj.
-                  </p>
-                  <ul class="hero-build">
-                    <li data-i18n="hero_profile">Profile të zgjedhura</li>
-                    <li data-i18n="hero_glass">Xham sipas projektit</li>
-                    <li data-i18n="hero_install">Montim i kujdesshëm</li>
-                  </ul>
-                </div>
-                <div class="lk-story">
-                  <div class="lk-label">
-                    <span class="lk-system">PROFIL PVC 82 MM</span>
-                    <span class="lk-index" aria-hidden="true"></span>
-                  </div>
-                  <div class="lk-rail" aria-hidden="true"><i></i></div>
-                  <div class="lk-copy">
-                    <h2 id="installation-heading">Prerja e profilit</h2>
-                    <p>Në profilin 82 mm shihen dhomat e PVC-së, përforcimi prej çeliku dhe xhami trefish.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="hero-actions">
-                <a class="button button-primary" href="#profilet"
-                  ><span data-i18n="hero_explore">Gjej profilin tënd</span>
-                  <span>↗</span></a
-                ><a
-                  class="button button-glass"
-                  href="#oferte"
-                  data-i18n="hero_quote"
-                  >Flasim për projektin</a
-                >
+          <div class="lk-cut">
+            <div class="lk-intro">
+              <h1 id="hero-title">
+                <span data-i18n="hero_heading">Dritare e dyer</span>
+                <em data-i18n="hero_custom">sipas masës.</em>
+              </h1>
+              <p>
+                <span data-i18n="hero_desc">I prodhojmë në Orizare me PVC ose alumin.</span>
+                <span data-i18n="hero_visit">Për matje dhe montim vijmë te ju.</span>
+              </p>
+              <div class="lk-actions">
+                <a href="#oferte" class="lk-quote">
+                  <span data-i18n="hero_quote">Kërko ofertë</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="#profilet" class="lk-products">
+                  <span data-i18n="hero_explore">Shiko profilet</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
               </div>
             </div>
             <div class="lk-model">
               <img src="corner-82-start.webp" width="640" height="640" fetchpriority="high" decoding="async" alt="Prerja e një dritareje PVC me tri fletë xhami">
               <canvas aria-hidden="true"></canvas>
-              <svg aria-hidden="true" class="lk-dim">
-                <g><path/><text>82 mm</text></g>
-                <g><path/><text>44 mm</text></g>
-              </svg>
+            </div>
+            <div class="lk-makers">
+              <img src="images/logo_schuco_white.png" width="1024" height="197" alt="Schüco">
+              <img src="images/logo_kommerling_white.png" width="969" height="164" alt="Kömmerling">
+              <img src="images/logo_asistal_white.png" width="800" height="151" alt="Asistal">
             </div>
           </div>
-        </div>
-        <div class="hero-bottom">
-          <div>
-            <span data-i18n="hero_bottom"
-              >PVC &amp; ALU · PROFILE EVROPIANE</span
-            >
-            <p data-i18n="hero_bottom_desc">
-              Zgjidhje për shtëpi dhe ambiente afariste.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section class="partners" aria-label="Partnerët">
-        <span data-i18n="partners"
-          >Profile të zgjedhura. Cilësi që na bashkon.</span
-        >
-        <div>
-          <img src="images/logo_schuco_white.png" alt="Schüco" /><img
-            src="images/logo_kommerling_white.png"
-            alt="Kömmerling"
-          /><img src="images/logo_asistal_white.png" alt="Asistal" />
         </div>
       </section>
       <section class="profile-catalog section-pad" id="profilet">
