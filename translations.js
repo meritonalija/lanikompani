@@ -21,8 +21,6 @@ const english = {
   collection: "Gallery",
   nav_contact: "Contact",
   start: "Request a quote",
-  hero_heading: "Inside a",
-  hero_window: "window.",
   partners: "Selected profiles.\nQuality that brings us together.",
   about_kicker: "LANI KOMPANI",
   statement: "Quality you can see.<br>Comfort you can feel.",

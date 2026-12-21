@@ -32,14 +32,14 @@
   align-self: end;
   z-index: 1;
   font-weight: 500;
-  font-size: clamp(49px, min(7.9vw, 14.3svh), 125px);
+  font-size: min(7.4vw, 14svh, 114px);
   line-height: 1;
   letter-spacing: -.052em;
   color: #f8fafb;
 }
 #hero-title em {
   display: block;
-  font: italic 1.1em/1.02 'Times New Roman', Georgia, serif;
+  font: italic 1em/1.09 'Times New Roman', Georgia, serif;
   color: #a8d5e6;
   letter-spacing: -.047em;
 }
@@ -110,7 +110,7 @@
     padding-block: clamp(12px,2.2svh,34px) 68px;
   }
   #hero-title {
-    font-size: min(16vw, 8.7svh, 96px);
+    font-size: min(14.2vw, 8.7svh, 96px);
     line-height: 1.01;
   }
   .lk-model {
@@ -131,7 +131,7 @@
   .lk-makers {margin-top: 6px; justify-self: start; width:min(calc(100% - 58px), 346px);}
 }
 @media (orientation: landscape) and (max-height: 514px), (max-width: 685px) and (orientation:landscape) {
-  #hero-title {font-size:min(7.7vw,14svh);}
+  #hero-title {font-size:min(7.25vw,14svh);}
   .lk-makers {margin-top:4.2svh;width:75%;}
 }
 @media (max-height: 350px) and (orientation: landscape) {
