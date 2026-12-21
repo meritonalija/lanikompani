@@ -13,9 +13,8 @@
     <link rel="icon" href="images/logo.png" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="profile-studio.css" />
-    <link rel="stylesheet" href="installation-demo.css?v=82s" />
-    <script type="module" src="installation-demo.js?v=82s"></script>
-    <script type="module" src="profile-studio.js"></script>
+    <link rel="stylesheet" href="installation-demo.css?v=82hero" />
+    <script type="module" src="installation-demo.js?v=82hero"></script>
     <script src="translations.js" defer=""></script>
     <script src="profiles-data.js" defer=""></script>
     <script src="profile-view.js" defer=""></script>
@@ -60,55 +59,63 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero hero-studio" id="ballina">
-        <div class="hero-copy hero-intro">
-          <div class="hero-intro-top">
-            <span class="eyebrow" data-i18n="hero_eyebrow">DYER / DRITARE / FASADA</span>
-            <span class="hero-location">Orizare · Likovë</span>
-          </div>
-          <h1 data-i18n="hero_heading" data-i18n-html="true">
-            E gjitha nis<br />nga <span>detaji.</span>
-          </h1>
-          <p data-i18n="hero_desc">
-            Profili, xhami dhe montimi. Tri pjesë të një zgjidhjeje të menduar
-            për hapësirën tuaj.
-          </p>
-          <ul class="hero-build">
-            <li data-i18n="hero_profile">Profile të zgjedhura</li>
-            <li data-i18n="hero_glass">Xham sipas projektit</li>
-            <li data-i18n="hero_install">Montim i kujdesshëm</li>
-          </ul>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#profilet"
-              ><span data-i18n="hero_explore">Gjej profilin tënd</span>
-              <span>↗</span></a
-            ><a
-              class="button button-glass"
-              href="#oferte"
-              data-i18n="hero_quote"
-              >Flasim për projektin</a
-            >
+      <section id="ballina" aria-labelledby="hero-title">
+        <div id="installation-demo">
+          <div class="hero hero-studio lk-cut">
+            <div class="lk-left">
+              <div class="lk-stack">
+                <div class="hero-copy hero-intro">
+                  <div class="hero-intro-top">
+                    <span class="eyebrow" data-i18n="hero_eyebrow">DYER / DRITARE / FASADA</span>
+                    <span class="hero-location">Orizare · Likovë</span>
+                  </div>
+                  <h1 id="hero-title" data-i18n="hero_heading" data-i18n-html="true">
+                    E gjitha nis<br />nga <span>detaji.</span>
+                  </h1>
+                  <p data-i18n="hero_desc">
+                    Profili, xhami dhe montimi. Tri pjesë të një zgjidhjeje të menduar
+                    për hapësirën tuaj.
+                  </p>
+                  <ul class="hero-build">
+                    <li data-i18n="hero_profile">Profile të zgjedhura</li>
+                    <li data-i18n="hero_glass">Xham sipas projektit</li>
+                    <li data-i18n="hero_install">Montim i kujdesshëm</li>
+                  </ul>
+                </div>
+                <div class="lk-story">
+                  <div class="lk-label">
+                    <span class="lk-system">PROFIL PVC 82 MM</span>
+                    <span class="lk-index" aria-hidden="true"></span>
+                  </div>
+                  <div class="lk-rail" aria-hidden="true"><i></i></div>
+                  <div class="lk-copy">
+                    <h2 id="installation-heading">Prerja e profilit</h2>
+                    <p>Në profilin 82 mm shihen dhomat e PVC-së, përforcimi prej çeliku dhe xhami trefish.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#profilet"
+                  ><span data-i18n="hero_explore">Gjej profilin tënd</span>
+                  <span>↗</span></a
+                ><a
+                  class="button button-glass"
+                  href="#oferte"
+                  data-i18n="hero_quote"
+                  >Flasim për projektin</a
+                >
+              </div>
+            </div>
+            <div class="lk-model">
+              <img src="corner-82-start.webp" width="640" height="640" fetchpriority="high" decoding="async" alt="Prerja e një dritareje PVC me tri fletë xhami">
+              <canvas aria-hidden="true"></canvas>
+              <svg aria-hidden="true" class="lk-dim">
+                <g><path/><text>82 mm</text></g>
+                <g><path/><text>44 mm</text></g>
+              </svg>
+            </div>
           </div>
         </div>
-        <aside class="profile-studio" aria-label="Schüco LivIng — pamje e profilit">
-          <div class="studio-heading">
-            <div><span class="studio-brand">SCHÜCO</span><h2>LivIng 82 MD</h2></div>
-            <span class="studio-finish" data-i18n="studio_finish">ANTRACIT</span>
-          </div>
-          <div class="studio-viewport" id="profileViewport" tabindex="0" aria-describedby="studioHint" aria-label="Mostër 3D e profilit">
-            <div class="studio-object" id="studioObject"></div>
-            <svg class="studio-leaders" id="studioLeaders" aria-hidden="true"><line id="studioOutsideLeader"/><line id="studioInsideLeader"/></svg>
-            <div class="studio-side-label" id="studioOutsideLabel"><small id="studioOutsideName">JASHTË</small><strong id="studioOutsideTemp">−10°C</strong></div>
-            <div class="studio-side-label" id="studioInsideLabel"><small id="studioInsideName">BRENDA</small><strong id="studioInsideTemp">+21°C</strong></div>
-            <p class="studio-status" id="studioStatus">Duke ngarkuar mostrën 3D…</p>
-          </div>
-          <div class="studio-demonstration-copy" id="studioDemoCopy">
-            <div class="studio-demonstration-heading"><span id="studioSceneTitle">DIMRI · IZOLIMI TERMIK</span><span id="studioSceneNumber">01 / 03</span></div>
-            <p id="studioMessage">Më pak humbje nxehtësie. Më shumë komfort.</p>
-            <small id="studioSceneNote">Temperatura ilustruese me ngrohje ose ftohje aktive. Performanca varet nga konfigurimi dhe montimi.</small>
-          </div>
-          <p class="studio-hint" id="studioHint">Tërhiq për rrotullim · dy gishta për afrim</p>
-        </aside>
         <div class="hero-bottom">
           <div>
             <span data-i18n="hero_bottom"
@@ -129,29 +136,6 @@
             src="images/logo_kommerling_white.png"
             alt="Kömmerling"
           /><img src="images/logo_asistal_white.png" alt="Asistal" />
-        </div>
-      </section>
-      <section id="installation-demo" aria-labelledby="installation-heading">
-        <div class="lk-cut">
-          <div class="lk-story">
-            <div class="lk-label">
-              <span class="lk-system">PROFIL PVC 82 MM</span>
-              <span class="lk-index" aria-hidden="true"></span>
-            </div>
-            <div class="lk-rail" aria-hidden="true"><i></i></div>
-            <div class="lk-copy">
-              <h2 id="installation-heading">Prerja e profilit</h2>
-              <p>Në profilin 82 mm shihen dhomat e PVC-së, përforcimi prej çeliku dhe xhami trefish.</p>
-            </div>
-          </div>
-          <div class="lk-model">
-            <img src="corner-82.webp" width="900" height="900" loading="lazy" decoding="async" alt="Prerja e një dritareje PVC me tri fletë xhami">
-            <canvas aria-hidden="true"></canvas>
-            <svg aria-hidden="true" class="lk-dim">
-              <g><path/><text>82 mm</text></g>
-              <g><path/><text>44 mm</text></g>
-            </svg>
-          </div>
         </div>
       </section>
       <section class="profile-catalog section-pad" id="profilet">

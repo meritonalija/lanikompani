@@ -1,18 +1,48 @@
-/* The section shares the page surface. The empty margins belong to the model. */
-#installation-demo {
-  padding: 0 var(--gutter);
-  border-bottom: 1px solid var(--line);
-  scroll-margin-block-start: -105px;
-}
-.lk-cut {
+/* One continuous hero: the introduction gives way to the five assembly steps. */
+#ballina { --head-room: 96px; }
+#installation-demo { padding: 0 var(--gutter); }
+#installation-demo .lk-cut {
   display: grid;
-  grid-template-columns: minmax(0, 37fr) minmax(0, 60fr);
+  grid-template-columns: minmax(0,41fr) minmax(0,56fr);
   column-gap: 3%;
   align-items: center;
-  max-width: var(--max);
   margin: auto;
-  padding: 40px 0;
+  max-width: var(--max);
+  min-height: 520px;
+  max-height: none;
+  height: calc(100vh - var(--head-room));
+  height: calc(100svh - var(--head-room));
+  padding: 0;
+  background: transparent;
+  overflow: visible;
 }
+#installation-demo.lk-motion { height: 380vh; height: 380svh; }
+#installation-demo.lk-motion .lk-cut {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  grid-template-rows: minmax(0, 1fr);
+  padding-bottom: var(--top-offset, var(--head-room));
+}
+.lk-left {min-width:0;max-width:540px}
+.lk-stack { display:grid; align-items:center; }
+.lk-stack > * { grid-area:1 / 1; min-width:0; }
+.lk-cut .hero-copy.hero-intro { width:100%;padding:0;animation:none; }
+.lk-cut .hero-intro .hero-build { margin-bottom:0; }
+.lk-cut .hero-actions { margin-top:clamp(20px,3svh,32px);flex-wrap:wrap; }
+.lk-cut .hero-actions .button { gap:14px; padding-inline:clamp(13px,1.4vw,23px); }
+.lk-cut .hero-intro, .lk-cut .lk-story { transition:opacity .22s ease,transform .24s ease; }
+.lk-story { visibility:hidden; opacity:0; transform:translateY(10px); }
+.lk-details .hero-intro { opacity:0;transform:translateY(-8px);pointer-events:none; }
+.lk-details .lk-story { visibility:visible; opacity:1;transform:none; }
+#ballina .hero-bottom {
+  position:static;
+  margin:0 var(--gutter);
+  padding:22px 0;
+  border-color:var(--line);
+}
+
 .lk-story { max-width: 410px; min-width: 0; }
 .lk-label {
   font-size: 11px;
@@ -67,7 +97,7 @@
 .lk-model {
   position: relative;
   width: 100%;
-  height: min(76vh, 730px);
+  height: 100%;
   min-width: 0;
   min-height: 0;
   pointer-events: none;
@@ -86,35 +116,65 @@
 .lk-dim text { font: 500 13px Arial, sans-serif; fill: var(--ink); text-anchor: middle; letter-spacing: .02em; }
 .lk-ready .lk-model canvas,.lk-ready .lk-dim { opacity: 1; }
 .lk-ready .lk-model img { visibility: hidden; }
-#installation-demo.lk-motion { height: 380vh; height: 380svh; }
-.lk-motion .lk-cut {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  padding: 0;
+.lk-cut .lk-model { max-height: 800px; }
+@media (max-width: 1000px) {
+  .lk-cut .hero-actions .button { gap:8px; padding:12px; min-height:43px; font-size:11px; }
+  .lk-cut .hero-actions {gap:8px}
+  .hero-studio.lk-cut .hero-intro h1 { font-size:clamp(39px,5.2vw,52px); }
 }
-.lk-motion .lk-story { min-height: 295px; }
-.lk-motion .lk-model { height: min(90%, 800px); }
-@media (max-width: 760px) and (orientation: portrait) {
-  .lk-cut { grid-template-columns: 100%; grid-template-rows: auto minmax(0,1fr); padding: 36px 0; }
-  .lk-motion .lk-cut { padding: 24px 0; grid-template-rows:auto minmax(0,110vw); align-content:center; }
-  .lk-story {max-width: none}
-  .lk-motion .lk-story {min-height: clamp(164px,43vw,195px)}
-  .lk-label {font-size: 10px}
-  .lk-rail {margin: 12px 0 20px}
+@media (max-width:800px){#ballina{--head-room:82px}}
+@media (max-width:640px){#ballina{--head-room:78px}}
+@media (max-width:760px) and (orientation:portrait) {
+  #installation-demo .lk-cut, #installation-demo.lk-motion .lk-cut {
+    grid-template-columns:100%;
+    grid-template-rows:auto minmax(0,1fr);
+    min-height:0;
+    padding-top:clamp(16px,4svh,42px);
+    align-content:center;
+  }
+  #installation-demo .lk-cut .lk-left {max-width:100%}
+  .lk-cut .hero-intro-top {padding:0 0 5px;border:0;}
+  .hero-studio.lk-cut .hero-intro h1 { margin:13px 0; font-size:clamp(34px,min(11.4vw,6.3svh),58px); line-height:1.02; }
+  .hero-studio.lk-cut .hero-intro > p {max-width:38ch;font-size:13px;line-height:1.55}
+  .lk-cut .hero-build {display:none}
+  .lk-cut .hero-actions {margin-top:16px;flex-wrap:nowrap}
+  .lk-cut .hero-actions .button {font-size:clamp(9px,2.8vw,12px);min-height:41px;padding:10px 12px}
+  .lk-cut .lk-story {max-width:none}
+  .lk-label {font-size:10px}
+  .lk-rail {margin:12px 0 17px}
   .lk-copy h2 {font-size:clamp(26px,7.65vw,42px);line-height:1.09;letter-spacing:-.041em}
   .lk-copy p {margin-top:12px;font-size:clamp(14px,3.6vw,16px);line-height:1.55;max-width:45ch}
-  .lk-model {height: min(100vw, 52vh)}
-  .lk-motion .lk-model {height:100%;width:calc(100% + 24px);margin-left:-12px}
-  .lk-dim text { font-size: 11.5px; }
+  .lk-cut .lk-model {width:calc(100% + 24px);margin-left:-12px;max-height:112vw}
+  .lk-dim text {font-size:11.5px}
 }
-@media (max-height: 560px) and (orientation:landscape) {
-  .lk-motion .lk-story {min-height: 0}
-  .lk-motion .lk-model {height:96%}
-  .lk-copy h2 {font-size:clamp(22px,4vw,32px)}
-  .lk-copy p {font-size:13px; margin-top:12px; line-height:1.45}
-  .lk-rail {margin: 9px 0 13px}
+@media (max-height:680px){
+  .lk-cut .hero-intro .hero-build {display:none}
+  .lk-cut .hero-intro-top {padding:0;border:0}
+  .hero-studio.lk-cut .hero-intro h1 {font-size:clamp(32px,6svh,44px);margin:10px 0}
+  .hero-studio.lk-cut .hero-intro > p {font-size:12px;line-height:1.45}
+  .lk-cut .hero-actions {margin-top:12px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  #installation-demo .lk-cut {min-height:0}
+  .lk-cut .hero-intro-top {display:none}
+  .lk-copy h2, .hero-studio.lk-cut .hero-intro h1 {font-size:clamp(21px,4vw,32px)}
+  .lk-copy p {font-size:12px;margin-top:10px;line-height:1.4}
+  .lk-rail {margin:9px 0 13px}
   .lk-label {font-size:9px}
   .lk-dim text {font-size:11px}
+  .lk-cut .hero-actions .button {min-height:34px;font-size:10px;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .lk-cut .hero-intro, .lk-cut .lk-story {transition:none}
+}
+/* Hide outgoing copy before revealing the next text in the same space. */
+.lk-details .hero-intro { visibility:hidden; }
+@media (min-width:1001px) and (min-height:681px) {
+  .lk-cut .lk-story {align-self:end;margin-bottom:42px}
+  .lk-details .lk-stack,.lk-details .hero-actions {translate:0 -32px}
+  .lk-stack,.lk-cut .hero-actions {transition:translate .2s ease}
+}
+@media (max-width:760px) and (orientation:portrait) {
+  .lk-cut .lk-model {align-self:start}
+  .lk-cut .lk-story {align-self:end;margin-bottom:8px}
 }

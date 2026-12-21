@@ -181,7 +181,7 @@ const select = q => root.querySelector(q);
 const pin = select('.lk-cut'), canvas = select('canvas'), model = select('.lk-model');
 const dimensions = [...root.querySelectorAll('.lk-dim g')];
 const rail = select('.lk-rail i'), count = select('.lk-index');
-const heading = select('h2'), description = select('.lk-copy p');
+const heading = select('#installation-heading'), description = select('.lk-copy p');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const labels = {
   sq: [
@@ -234,7 +234,7 @@ function dimension(g,a,b,above,opacity,high){
   label.setAttribute('x',(a[0]+b[0])/2);
   label.setAttribute('y',y+(above?-8:17));
 }
-let width=0,height=0;
+let width=0,height=0,lastInset=-1;
 function overlay(t,cam,size){
     function screen(x,y,z){
       const p=[x-cam.center[0],y-cam.center[1],z-cam.center[2]];
@@ -379,6 +379,13 @@ function update(time){
   frame=0;
   if(!active||!inView)return;
   const top=root.getBoundingClientRect().top;
+  // Keep both the headline and the complete sample visible below the header.
+  const inset=Math.min(96,Math.max(0,Math.round(top)));
+  if(inset!==lastInset){
+    pin.style.setProperty('--top-offset',inset+'px');
+    lastInset=inset;
+  }
+  root.classList.toggle('lk-details',top < -12);
   wanted=Math.max(0,Math.min(1,-top/Math.max(1,root.offsetHeight-pin.offsetHeight)));
   const dt=Math.max(1,time-previous); previous=time;
   const old=progress;
@@ -400,7 +407,13 @@ function configure(){
   active=!failed&&!reduce.matches;
   root.classList.toggle('lk-motion',active);
   root.classList.toggle('lk-ready',!!(active&&render));
-  if(!active)rail.style.transform='';
+  select('img').src=active?'corner-82-start.webp':'corner-82.webp';
+  if(!active){
+    root.classList.remove('lk-details');
+    pin.style.removeProperty('--top-offset');
+    lastInset=-1;
+    rail.style.transform='';
+  }
   forceDraw=true;
   progress=NaN;
   language();
