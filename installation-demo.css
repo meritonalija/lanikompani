@@ -1,23 +1,120 @@
-.installation-demo{padding:clamp(48px,7vw,96px) var(--gutter);background:linear-gradient(145deg,#17242c,#10191f);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.installation-wrap{max-width:var(--max);margin:auto}
-.installation-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:28px}
-.installation-intro h2{font-size:clamp(32px,4.5vw,62px);font-weight:500;letter-spacing:-.045em;line-height:1.07;margin-top:10px}
-.installation-intro p{font-size:clamp(14px,1.4vw,17px);line-height:1.65;color:var(--text);max-width:490px}
-.installation-card{overflow:hidden;border:1px solid #40545e;border-radius:12px;background:#111b22;box-shadow:0 25px 75px #03090c50}
-.installation-view{position:relative;aspect-ratio:16/8.6;min-height:320px;background:linear-gradient(#a5bdcb,#ced6d6 60%,#81817b);overflow:hidden}
-.installation-view canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
-.installation-badge{position:absolute;top:16px;left:16px;padding:9px 12px;border:1px solid #ffffff3d;background:#17242bd9;color:#f2f6f6;font-size:10px;letter-spacing:1.5px;border-radius:4px;pointer-events:none}
-.installation-status{position:absolute;inset:0;display:grid;place-items:center;color:#edf4f5;background:#17242bdf;text-align:center;padding:28px;font-size:14px}
-.installation-status[hidden],.installation-controls[hidden]{display:none}
-.installation-unavailable canvas{display:none}
-.installation-caption{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:22px clamp(15px,3vw,30px) 13px;align-items:start}
-.installation-step{color:var(--blue);font-size:12px;letter-spacing:1px;font-variant-numeric:tabular-nums;padding-top:6px;white-space:nowrap}
-.installation-stage-title{font-size:clamp(21px,2.5vw,28px);font-weight:500}
-.installation-stage-desc{color:var(--text);font-size:13px;line-height:1.55;margin-top:6px}
-.installation-controls{display:flex;align-items:center;gap:18px;padding:5px clamp(15px,3vw,30px) 22px}
-.installation-play{border:1px solid var(--line);padding:9px 14px;min-width:92px;background:#263944;color:var(--ink);border-radius:5px;font-size:12px}
-.installation-play:hover{background:#38515d}
-.installation-controls input{flex:1;min-width:0;accent-color:var(--blue);cursor:pointer}
-.installation-note{font-size:11px;line-height:1.6;color:var(--text);margin-top:14px;max-width:900px}
-@media(max-width:700px){.installation-demo{padding-left:20px;padding-right:20px}.installation-intro{grid-template-columns:1fr;gap:13px;margin-bottom:20px}.installation-view{aspect-ratio:1/1;min-height:300px}.installation-caption{gap:10px;padding-top:16px}.installation-controls{gap:12px}.installation-badge{top:10px;left:10px;font-size:9px}.installation-stage-desc{min-height:40px}}
-@media(prefers-reduced-motion:reduce){.installation-demo *{scroll-behavior:auto}}
+/* The section shares the page surface. The empty margins belong to the model. */
+#installation-demo {
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-block-start: -105px;
+}
+.lk-cut {
+  display: grid;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 60fr);
+  column-gap: 3%;
+  align-items: center;
+  max-width: var(--max);
+  margin: auto;
+  padding: 40px 0;
+}
+.lk-story { max-width: 410px; min-width: 0; }
+.lk-label {
+  font-size: 11px;
+  letter-spacing: .145em;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--blue);
+  font-weight: 600;
+}
+.lk-index {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  letter-spacing: .085em;
+}
+.lk-rail {
+  height: 2px;
+  margin: 17px 0 32px;
+  background: var(--line);
+  position: relative;
+}
+.lk-rail i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--blue);
+  transform-origin: left;
+}
+.lk-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0 calc(20% - 6px),var(--canvas) calc(20% - 6px) 20%);
+}
+.lk-copy h2 {
+  font-size: clamp(36px,4.2vw,64px);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1.045;
+  text-wrap: balance;
+}
+.lk-copy p {
+  color: var(--text);
+  margin-top: 22px;
+  font-size: clamp(15px,1.17vw,17px);
+  line-height: 1.7;
+  text-wrap: pretty;
+  max-width: 39ch;
+}
+.lk-model {
+  position: relative;
+  width: 100%;
+  height: min(76vh, 730px);
+  min-width: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+.lk-model img,.lk-model canvas,.lk-dim {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lk-model canvas,.lk-dim { opacity: 0; }
+.lk-dim g {opacity:0}
+.lk-dim path { stroke: var(--blue); stroke-width: 1; fill: none; }
+.lk-dim text { font: 500 13px Arial, sans-serif; fill: var(--ink); text-anchor: middle; letter-spacing: .02em; }
+.lk-ready .lk-model canvas,.lk-ready .lk-dim { opacity: 1; }
+.lk-ready .lk-model img { visibility: hidden; }
+#installation-demo.lk-motion { height: 380vh; height: 380svh; }
+.lk-motion .lk-cut {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: 0;
+}
+.lk-motion .lk-story { min-height: 295px; }
+.lk-motion .lk-model { height: min(90%, 800px); }
+@media (max-width: 760px) and (orientation: portrait) {
+  .lk-cut { grid-template-columns: 100%; grid-template-rows: auto minmax(0,1fr); padding: 36px 0; }
+  .lk-motion .lk-cut { padding: 24px 0; grid-template-rows:auto minmax(0,110vw); align-content:center; }
+  .lk-story {max-width: none}
+  .lk-motion .lk-story {min-height: clamp(164px,43vw,195px)}
+  .lk-label {font-size: 10px}
+  .lk-rail {margin: 12px 0 20px}
+  .lk-copy h2 {font-size:clamp(26px,7.65vw,42px);line-height:1.09;letter-spacing:-.041em}
+  .lk-copy p {margin-top:12px;font-size:clamp(14px,3.6vw,16px);line-height:1.55;max-width:45ch}
+  .lk-model {height: min(100vw, 52vh)}
+  .lk-motion .lk-model {height:100%;width:calc(100% + 24px);margin-left:-12px}
+  .lk-dim text { font-size: 11.5px; }
+}
+@media (max-height: 560px) and (orientation:landscape) {
+  .lk-motion .lk-story {min-height: 0}
+  .lk-motion .lk-model {height:96%}
+  .lk-copy h2 {font-size:clamp(22px,4vw,32px)}
+  .lk-copy p {font-size:13px; margin-top:12px; line-height:1.45}
+  .lk-rail {margin: 9px 0 13px}
+  .lk-label {font-size:9px}
+  .lk-dim text {font-size:11px}
+}

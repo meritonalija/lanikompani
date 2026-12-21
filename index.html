@@ -13,8 +13,8 @@
     <link rel="icon" href="images/logo.png" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="profile-studio.css" />
-    <link rel="stylesheet" href="installation-demo.css" />
-    <script type="module" src="installation-demo.js"></script>
+    <link rel="stylesheet" href="installation-demo.css?v=82s" />
+    <script type="module" src="installation-demo.js?v=82s"></script>
     <script type="module" src="profile-studio.js"></script>
     <script src="translations.js" defer=""></script>
     <script src="profiles-data.js" defer=""></script>
@@ -131,31 +131,27 @@
           /><img src="images/logo_asistal_white.png" alt="Asistal" />
         </div>
       </section>
-      <section class="installation-demo" id="installation-demo" aria-labelledby="installation-heading">
-        <div class="installation-wrap">
-          <div class="installation-intro">
-            <div>
-              <span class="eyebrow" data-i18n="install_kicker">PROCESI I MONTIMIT</span>
-              <h2 id="installation-heading" data-i18n="install_heading">Saktësi në çdo hap.</h2>
+      <section id="installation-demo" aria-labelledby="installation-heading">
+        <div class="lk-cut">
+          <div class="lk-story">
+            <div class="lk-label">
+              <span class="lk-system">PROFIL PVC 82 MM</span>
+              <span class="lk-index" aria-hidden="true"></span>
             </div>
-            <p data-i18n="install_intro">Ndiqni procesin e montimit të dritareve dhe roletave të aluminit, nga vendosja e kornizës deri te izolimi, xhami dhe rezultati përfundimtar.</p>
-          </div>
-          <div class="installation-card">
-            <div class="installation-view">
-              <div class="installation-badge" data-i18n="install_badge">VIZUALIZIM I VAZHDUESHËM 3D</div>
-              <p class="installation-status" data-i18n="install_loading">Duke ngarkuar montimin 3D…</p>
-              <noscript><p class="installation-status">Aktivizoni JavaScript për animacionin 3D.</p></noscript>
-            </div>
-            <div class="installation-caption">
-              <span class="installation-step">01 / 08</span>
-              <div><h3 class="installation-stage-title">Hapësira e përgatitur</h3><p class="installation-stage-desc">Hapësira e murit para vendosjes së dritares.</p></div>
-            </div>
-            <div class="installation-controls">
-              <button class="installation-play" type="button" aria-pressed="true">Ndalo</button>
-              <input type="range" min="0" max="28" step=".05" value="0" aria-label="Ecuria e montimit" />
+            <div class="lk-rail" aria-hidden="true"><i></i></div>
+            <div class="lk-copy">
+              <h2 id="installation-heading">Prerja e profilit</h2>
+              <p>Në profilin 82 mm shihen dhomat e PVC-së, përforcimi prej çeliku dhe xhami trefish.</p>
             </div>
           </div>
-          <p class="installation-note" data-i18n="install_note">Proces ilustrues 3D, jo xhirim i një projekti real. Fiksimi, materialet izoluese, përmasat dhe mënyra e montimit varen nga sistemi dhe projekti konkret.</p>
+          <div class="lk-model">
+            <img src="corner-82.webp" width="900" height="900" loading="lazy" decoding="async" alt="Prerja e një dritareje PVC me tri fletë xhami">
+            <canvas aria-hidden="true"></canvas>
+            <svg aria-hidden="true" class="lk-dim">
+              <g><path/><text>82 mm</text></g>
+              <g><path/><text>44 mm</text></g>
+            </svg>
+          </div>
         </div>
       </section>
       <section class="profile-catalog section-pad" id="profilet">
