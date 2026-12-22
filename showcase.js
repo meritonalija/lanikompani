@@ -16,18 +16,57 @@
   localise();
   document.addEventListener("languagechange", localise);
 
-  // The strip is a native horizontal scroller. Leave vertical gestures to the page.
+  // Keep native horizontal gestures and drive the same strip with page scroll.
+  const gallery = one("#koleksioni");
+  const stage = one(".gallery-stage");
   const strip = one(".filmstrip");
   const slides = all(".slide");
   const turns = all(".portfolio [data-turn]");
   const counter = one(".folio");
+  const roomForGallery = matchMedia("(min-height: 480px), (min-width: 480px) and (min-height: 300px)");
   let selected = -1;
   let positions = [];
+  let step = 0;
+  let writtenX = 0;
   function measureStrip() {
     const start = slides[0].offsetLeft;
     const limit = strip.scrollWidth - strip.clientWidth;
     positions = slides.map(item => Math.min(limit, item.offsetLeft - start));
+    const pin = roomForGallery.matches && !motion.matches && limit > 0;
+    gallery.classList.toggle("tracking", pin);
+    step = pin ? Math.round(Math.min(positions[1] * 1.1, stage.clientHeight * .48, 520)) : 0;
+    gallery.style.setProperty("--gallery-run", step * (slides.length - 1) + "px");
+    writtenX = strip.scrollLeft;
+    schedule();
     readStrip();
+  }
+  // Slow down at each photo. Progress is reversible, with no wheel or touch capture.
+  function trackStrip(changes) {
+    if (!step) return;
+    const last = slides.length - 1;
+    const position = clamp(-gallery.getBoundingClientRect().top / (step * last)) * last;
+    const i = Math.min(Math.floor(position), last - 1);
+    const blend = (1 - Math.cos(Math.PI * (position - i))) / 2;
+    const x = positions[i] + (positions[i + 1] - positions[i]) * blend;
+    if (Math.abs(x - writtenX) < .5) return;
+    changes.push(() => { strip.scrollLeft = writtenX = x; });
+  }
+  function seekGallery(position, behavior) {
+    const top = scrollY + gallery.getBoundingClientRect().top + step * position;
+    window.scrollTo({top, behavior});
+  }
+  function onStripScroll() {
+    readStrip();
+    const x = strip.scrollLeft;
+    // Only a native swipe or trackpad movement needs to update the page position.
+    if (!step || Math.abs(x - writtenX) < 1.5 || x < 0 || x > positions.at(-1)) return;
+    // A resize or a sideways gesture outside the pinned range mustn't pull the page here.
+    if (Math.abs(stage.getBoundingClientRect().top) > 1) return;
+    const i = positions.findIndex((p, n) => n > 0 && p >= x) - 1;
+    if (i < 0) return;
+    const blend = clamp((x - positions[i]) / (positions[i + 1] - positions[i]));
+    writtenX = x;
+    seekGallery(i + Math.acos(1 - 2 * blend) / Math.PI, "instant");
   }
   function readStrip() {
     const x = strip.scrollLeft;
@@ -42,14 +81,11 @@
   }
   function moveTo(i, animate = true) {
     if (i < 0 || i >= slides.length) return;
-    strip.scrollTo({
-      left: positions[i],
-      behavior: animate && !motion.matches ? "smooth" : "instant"
-    });
+    const behavior = animate && !motion.matches ? "smooth" : "instant";
+    if (step) seekGallery(i, behavior);
+    else strip.scrollTo({left: positions[i], behavior});
   }
-  measureStrip();
-  new ResizeObserver(measureStrip).observe(strip);
-  strip.addEventListener("scroll", readStrip, { passive: true });
+  strip.addEventListener("scroll", onStripScroll, { passive: true });
   turns.forEach(btn => btn.addEventListener("click", () => moveTo(selected + Number(btn.dataset.turn))));
   strip.addEventListener("keydown", e => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -110,7 +146,7 @@
     finger = null;
   }, { passive: true });
   dialog.addEventListener("close", () => {
-    if (group === slides) moveTo(slides.indexOf(current), false);
+    if (group === slides && current !== slides[selected]) moveTo(slides.indexOf(current), false);
     current.focus({ preventScroll: true });
   });
 
@@ -159,6 +195,7 @@
     const vh = innerHeight;
     const max = document.documentElement.scrollHeight - vh;
     const changes = [];
+    trackStrip(changes);
     const compact = products.getBoundingClientRect().top < vh - 20;
     if (quickIsCompact !== compact) {
       quickIsCompact = compact;
@@ -197,9 +234,14 @@
     schedule();
   }, {rootMargin: "60px 0px"});
   all("[data-scene]").forEach(node => active.observe(node));
+  measureStrip();
+  const galleryResize = new ResizeObserver(measureStrip);
+  galleryResize.observe(stage);
+  galleryResize.observe(strip);
+  roomForGallery.addEventListener("change", measureStrip);
   addEventListener("scroll", schedule, {passive:true});
   addEventListener("resize", schedule);
   new ResizeObserver(schedule).observe(document.body);
-  motion.addEventListener("change", schedule);
+  motion.addEventListener("change", measureStrip);
   schedule();
 })();

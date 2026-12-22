@@ -13,14 +13,14 @@
     <link rel="icon" href="images/logo.png" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="installation-demo.css?v=excellence1" />
-    <link rel="stylesheet" href="showcase.css?v=2" />
+    <link rel="stylesheet" href="showcase.css?v=3" />
     <script type="module" src="installation-demo.js?v=intro82"></script>
     <script src="translations.js?v=architecture1" defer=""></script>
     <script src="profiles-data.js" defer=""></script>
     <script src="profile-view.js" defer=""></script>
     <script src="catalog.js?v=architecture1" defer=""></script>
     <script src="script.js?v=architecture1" defer=""></script>
-    <script src="showcase.js?v=2" defer=""></script>
+    <script src="showcase.js?v=3" defer=""></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Kalo te përmbajtja</a>
@@ -327,52 +327,54 @@
       </section>
 
       <section class="lk-section paper portfolio" id="koleksioni" aria-labelledby="galleryHeading">
-        <div class="measure">
-          <div class="spread-head" data-enter>
-            <h2 class="display" id="galleryHeading" data-i18n="gallery_heading" data-i18n-html="true">Sistemet <em>nga afër</em></h2>
-            <div class="paging">
-              <span class="folio" aria-live="polite" aria-atomic="true"></span>
-              <button type="button" class="round" data-turn="-1" aria-label="Fotoja e mëparshme" data-label-en="Previous image">←</button>
-              <button type="button" class="round" data-turn="1" aria-label="Fotoja tjetër" data-label-en="Next image">→</button>
+        <div class="gallery-stage">
+          <div class="measure">
+            <div class="spread-head" data-enter>
+              <h2 class="display" id="galleryHeading" data-i18n="gallery_heading" data-i18n-html="true">Sistemet <em>nga afër</em></h2>
+              <div class="paging">
+                <span class="folio" aria-live="polite" aria-atomic="true"></span>
+                <button type="button" class="round" data-turn="-1" aria-label="Fotoja e mëparshme" data-label-en="Previous image">←</button>
+                <button type="button" class="round" data-turn="1" aria-label="Fotoja tjetër" data-label-en="Next image">→</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="filmstrip" data-enter>
-          <button class="slide" data-gallery="images/foto_1788828508241.webp" type="button">
-            <span class="slide-picture">
-              <img src="images/foto_1788828508241.webp" alt="Dritare të mëdha me pamje nga qyteti" data-alt-en="Large windows overlooking the city" loading="lazy" decoding="async">
-              <span class="zoom-mark" aria-hidden="true"></span>
-            </span>
-            <span class="slide-title" data-i18n="view_0">Dritare panoramike</span>
-          </button>
-          <button class="slide" data-gallery="images/foto_1788827375791.jpg" type="button">
-            <span class="slide-picture">
-              <img src="images/foto_1788827375791.jpg" alt="Dyer rrëshqitëse prej alumini me pamje nga oborri" data-alt-en="Aluminium sliding doors opening onto a courtyard" loading="lazy" decoding="async">
-              <span class="zoom-mark" aria-hidden="true"></span>
-            </span>
-            <span class="slide-title" data-i18n="view_1">Dyer rrëshqitëse</span>
-          </button>
-          <button class="slide" data-gallery="images/foto_1788828304789.jpg" type="button">
-            <span class="slide-picture">
-              <img src="images/foto_1788828304789.jpg" alt="Detaj i krahut të hapur të një dritareje të bardhë" data-alt-en="Detail of an open white window sash" loading="lazy" decoding="async">
-              <span class="zoom-mark" aria-hidden="true"></span>
-            </span>
-            <span class="slide-title" data-i18n="view_2">Dritare PVC</span>
-          </button>
-          <button class="slide shutter-sample" data-gallery="images/foto_1788828668962.webp" type="button">
-            <span class="slide-picture">
-              <img src="images/foto_1788828668962.webp" alt="Pamje në prerje e një rolete alumini" data-alt-en="Cutaway of an aluminium roller shutter" loading="lazy" decoding="async">
-              <span class="zoom-mark" aria-hidden="true"></span>
-            </span>
-            <span class="slide-title" data-i18n="view_3">Roleta alumini</span>
-          </button>
-          <button class="slide" data-gallery="images/foto_1788828133911.webp" type="button">
-            <span class="slide-picture">
-              <img src="images/foto_1788828133911.webp" alt="Fasadë me panele xhami dhe strukturë alumini" data-alt-en="Glass panels on an aluminium facade" loading="lazy" decoding="async">
-              <span class="zoom-mark" aria-hidden="true"></span>
-            </span>
-            <span class="slide-title" data-i18n="view_4">Fasada xhami</span>
-          </button>
+          <div class="filmstrip" data-enter>
+            <button class="slide" data-gallery="images/foto_1788828508241.webp" type="button">
+              <span class="slide-picture">
+                <img src="images/foto_1788828508241.webp" alt="Dritare të mëdha me pamje nga qyteti" data-alt-en="Large windows overlooking the city" loading="lazy" decoding="async">
+                <span class="zoom-mark" aria-hidden="true"></span>
+              </span>
+              <span class="slide-title" data-i18n="view_0">Dritare panoramike</span>
+            </button>
+            <button class="slide" data-gallery="images/foto_1788827375791.jpg" type="button">
+              <span class="slide-picture">
+                <img src="images/foto_1788827375791.jpg" alt="Dyer rrëshqitëse prej alumini me pamje nga oborri" data-alt-en="Aluminium sliding doors opening onto a courtyard" loading="lazy" decoding="async">
+                <span class="zoom-mark" aria-hidden="true"></span>
+              </span>
+              <span class="slide-title" data-i18n="view_1">Dyer rrëshqitëse</span>
+            </button>
+            <button class="slide" data-gallery="images/foto_1788828304789.jpg" type="button">
+              <span class="slide-picture">
+                <img src="images/foto_1788828304789.jpg" alt="Detaj i krahut të hapur të një dritareje të bardhë" data-alt-en="Detail of an open white window sash" loading="lazy" decoding="async">
+                <span class="zoom-mark" aria-hidden="true"></span>
+              </span>
+              <span class="slide-title" data-i18n="view_2">Dritare PVC</span>
+            </button>
+            <button class="slide shutter-sample" data-gallery="images/foto_1788828668962.webp" type="button">
+              <span class="slide-picture">
+                <img src="images/foto_1788828668962.webp" alt="Pamje në prerje e një rolete alumini" data-alt-en="Cutaway of an aluminium roller shutter" loading="lazy" decoding="async">
+                <span class="zoom-mark" aria-hidden="true"></span>
+              </span>
+              <span class="slide-title" data-i18n="view_3">Roleta alumini</span>
+            </button>
+            <button class="slide" data-gallery="images/foto_1788828133911.webp" type="button">
+              <span class="slide-picture">
+                <img src="images/foto_1788828133911.webp" alt="Fasadë me panele xhami dhe strukturë alumini" data-alt-en="Glass panels on an aluminium facade" loading="lazy" decoding="async">
+                <span class="zoom-mark" aria-hidden="true"></span>
+              </span>
+              <span class="slide-title" data-i18n="view_4">Fasada xhami</span>
+            </button>
+          </div>
         </div>
       </section>
 

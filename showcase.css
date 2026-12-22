@@ -438,6 +438,34 @@
   overscroll-behavior-inline: contain;
 }
 .filmstrip::-webkit-scrollbar {display:none;}
+/* Reserve a finite scroll distance, then let the next section flow in. */
+.portfolio.tracking {
+  padding-bottom: 0;
+  scroll-margin-block-start: -105px;
+}
+.portfolio.tracking::after {
+  content: "";
+  display: block;
+  height: var(--gallery-run);
+}
+.tracking .gallery-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: 100svh;
+  padding-bottom: min(8svh, var(--space));
+}
+.portfolio.tracking .spread-head {
+  padding-top: min(8svh, var(--space));
+  margin-bottom: clamp(20px, min(4vw, 5svh), 56px);
+}
+.tracking .filmstrip {scroll-snap-type: none;}
+.tracking .slide-picture {
+  width: 100%;
+  max-height: min(57svh, 100svh - 244px);
+}
 .slide {
   flex: 0 0 64%;
   min-width: 0;
@@ -743,6 +771,14 @@ html:has(#galleryDialog[open]) { overflow:hidden; }
   .drawing {position:sticky;top:5px;max-height:64svh;max-width:80svh;margin-inline:auto;}
   .manual .drawing {height:clamp(132px,38svh,200px);max-width:100%;}
   .elevation {max-width:49svh;margin:auto;}
+}
+@media (min-width:480px) and (max-height:540px) {
+  .tracking .gallery-stage {padding-bottom:4svh;}
+  .portfolio.tracking .spread-head {padding-top:3svh; margin-bottom:3svh;}
+  .portfolio.tracking .display {max-width:none; font-size:clamp(26px,min(6.2vw,10svh),42px);}
+  .tracking .slide {flex-basis:64%;}
+  .tracking .slide-picture {aspect-ratio:1.66; max-height:min(62svh, 100svh - 120px);}
+  .tracking .slide-title {margin-top:9px; font-size:17px;}
 }
 @media (prefers-reduced-motion:reduce) {
   .guide-note::before {display:none;}
