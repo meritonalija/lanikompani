@@ -3544,6 +3544,30 @@ dialog img {
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  max-width: 100%;
+  color: inherit;
+}
+.profile-link::after {
+  content: "";
+  width: .32em;
+  height: .32em;
+  margin-right: .18em;
+  flex: none;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  color: var(--blue);
+}
+.profile-link:is(:focus-visible, :hover) {
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  text-decoration-thickness: 1px;
+}
 .profile-collection-title {
   font-size: 32px;
   font-weight: 500;

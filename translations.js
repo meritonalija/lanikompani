@@ -15,7 +15,7 @@ const english = {
   view_1: "Sliding doors",
   view_2: "PVC windows",
   view_3: "Aluminium shutters",
-  view_4: "Glass facades",
+  view_4: "Triple glazing",
 
   install_kicker: "THE INSTALLATION PROCESS",
   install_heading: "Precision at every step.",
@@ -66,6 +66,7 @@ const english = {
   name: "Full name *",
   name_ph: "Your name",
   phone: "Phone *",
+  phone_error: "Enter a valid phone number, e.g. 071 123 456 or +389 71 123 456.",
   city: "City",
   city_ph: "Your city",
   service: "System *",

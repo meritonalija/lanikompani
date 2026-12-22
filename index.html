@@ -9,17 +9,31 @@
       content="Dyer, dritare PVC dhe alumini, sisteme panoramike dhe fasada. LANI KOMPANI, Orizare, Likovë. Profile Schüco, Kömmerling dhe Asistal."
     />
     <link rel="canonical" href="https://www.lanikompani.com/" />
+    <meta property="og:site_name" content="LANI KOMPANI" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sq_MK" />
+    <meta property="og:title" content="LANI KOMPANI — Dyer, dritare &amp; fasada" />
+    <meta property="og:description" content="Prodhim dhe montim i dyerve, dritareve PVC dhe alumini, sistemeve panoramike dhe fasadave. Orizare, Likovë." />
+    <meta property="og:url" content="https://www.lanikompani.com/" />
+    <meta property="og:image" content="https://www.lanikompani.com/images/share/lani-kompani.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lani Kompani, profili i dritares PVC me tri fletë xhami" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.lanikompani.com/images/share/lani-kompani.jpg" />
+    <meta name="twitter:image:alt" content="Lani Kompani, profili i dritares PVC me tri fletë xhami" />
     <meta name="theme-color" content="#11191f" />
     <link rel="icon" href="images/logo.png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=profiles2" />
     <link rel="stylesheet" href="installation-demo.css?v=excellence1" />
-    <link rel="stylesheet" href="showcase.css?v=7" />
+    <link rel="stylesheet" href="showcase.css?v=8" />
     <script type="module" src="installation-demo.js?v=intro82"></script>
-    <script src="translations.js?v=lock4" defer=""></script>
+    <script src="translations.js?v=contact1" defer=""></script>
     <script src="profiles-data.js" defer=""></script>
-    <script src="profile-view.js" defer=""></script>
+    <script src="profile-view.js?v=profiles2" defer=""></script>
     <script src="catalog.js?v=architecture1" defer=""></script>
-    <script src="script.js?v=architecture1" defer=""></script>
+    <script src="script.js?v=phone1" defer=""></script>
     <script src="showcase.js?v=5" defer=""></script>
   </head>
   <body>
@@ -84,7 +98,10 @@
             <h2 class="display" id="profilesHeading" data-i18n="systems_title" data-i18n-html="true">Profilet <em>PVC</em></h2>
             <a class="inline-link" id="otherProfiles" href="profilet/profilet-e-tjera.html"><span data-i18n="other_profiles">Profilet e tjera</span> →</a>
           </div>
-          <div id="profileCards"></div>
+          <div id="profileCards">
+            <a class="profile-link" href="profilet/schuco-living-md.html">Schüco LivIng 82 MD</a>
+            <a class="profile-link" href="profilet/kommerling-88-md.html">Kömmerling 88 MD</a>
+          </div>
           <noscript><p>Për profilet Schüco dhe Kömmerling na kontaktoni në <a href="tel:+38971442821">+389 71 442 821</a>.</p></noscript>
         </div>
       </section>
@@ -188,12 +205,12 @@
               </span>
               <span class="slide-title" data-i18n="view_3">Roleta alumini</span>
             </button>
-            <button class="slide" data-gallery="images/foto_1788828133911.webp" type="button">
+            <button class="slide glazing-sample" data-gallery="images/profile_kommerling_cutaway.jpg" type="button">
               <span class="slide-picture">
-                <img src="images/foto_1788828133911.webp" alt="Fasadë me panele xhami dhe strukturë alumini" data-alt-en="Glass panels on an aluminium facade" loading="lazy" decoding="async">
+                <img src="images/profile_kommerling_cutaway.jpg" alt="Prerja e profilit antracit me tri fletë xhami" data-alt-en="Anthracite window section showing the three glass panes" loading="lazy" decoding="async">
                 <span class="zoom-mark" aria-hidden="true"></span>
               </span>
-              <span class="slide-title" data-i18n="view_4">Fasada xhami</span>
+              <span class="slide-title" data-i18n="view_4">Xham i trefishtë</span>
             </button>
           </div>
         </div>
@@ -321,14 +338,19 @@
                   placeholder="Emri juaj"
                   data-i18n-ph="name_ph" /></label
               ><label
-                ><span data-i18n="phone">Telefoni *</span
+                ><span id="phoneLabel" data-i18n="phone">Telefoni *</span
                 ><input
                   name="phone"
                   id="userPhone"
                   type="tel"
                   autocomplete="tel"
+                  inputmode="tel"
+                  maxlength="32"
+                  aria-labelledby="phoneLabel"
+                  aria-describedby="phoneError"
                   required=""
-                  placeholder="+389 …" /></label
+                  placeholder="+389 …" />
+                <small class="field-error" id="phoneError" data-i18n="phone_error" role="alert" hidden>Shkruani një numër të vlefshëm, p.sh. 071 123 456 ose +389 71 123 456.</small></label
               ><label
                 ><span data-i18n="city">Qyteti</span
                 ><input
@@ -478,12 +500,14 @@
           </div>
           <div>
             <h2 class="tagline" data-i18n="location">Na gjeni</h2>
-            <a href="https://maps.google.com/?q=Orizare+Likove" target="_blank" rel="noopener noreferrer" data-i18n="address">Orizare, Komuna e Likovës ↗</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Lani%20Kompani%2C%20Orizare%2C%20Lipkovo%2C%20North%20Macedonia&amp;query_place_id=ChIJy2tgoZ5FVBMR-03f_Twsx_Y" target="_blank" rel="noopener noreferrer" data-i18n="address">Orizare, Komuna e Likovës ↗</a>
             <p data-i18n="hours">E hënë – E shtunë / 08:00 – 18:00</p>
           </div>
           <div>
             <h2 class="tagline" data-i18n="connect">Lidhuni me ne</h2>
             <a href="https://wa.me/38971442821" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a href="https://www.instagram.com/lani_kompani/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a>
+            <a href="https://www.facebook.com/lanikompani/" target="_blank" rel="me noopener noreferrer">Facebook ↗</a>
             <a href="#profilet" data-i18n="nav_products">Produktet</a>
             <a href="#oferte" data-i18n="start">Kërko ofertë</a>
           </div>

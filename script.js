@@ -27,8 +27,44 @@ document.addEventListener("keydown", (e) => {
 matchMedia("(min-width: 801px)").addEventListener("change", (e) => {
   if (e.matches) closeMenu();
 });
+
+// Accept local numbers and international formats used by clients abroad.
+const phone = $("#userPhone");
+const phoneError = $("#phoneError");
+function hasPhoneFormat(value) {
+  const input = value.trim();
+  if (!/^\+?[\d()\s./-]+$/.test(input)) return false;
+  const compact = input.replace(/[\s./-]/g, "");
+  if (!/^\+?(?:\d|\(\d+\))+$/.test(compact)) return false;
+  const number = compact.replace(/[()]/g, "");
+  const digits = number.replace(/^(\+|00)/, "");
+  if (!/^\d{8,15}$/.test(digits) || /^(\d)\1+$/.test(digits)) return false;
+  if (number.startsWith("+") || number.startsWith("00")) {
+    if (digits.startsWith("389")) return /^3890?[1-9]\d{7}$/.test(digits);
+    return !digits.startsWith("0");
+  }
+  return !number.startsWith("0") || /^0[1-9]\d{7}$/.test(number);
+}
+function checkPhone(showError) {
+  const valid = hasPhoneFormat(phone.value);
+  phone.setCustomValidity(valid ? "" : phoneError.textContent);
+  phoneError.hidden = valid || !showError;
+  if (phoneError.hidden) phone.removeAttribute("aria-invalid");
+  else phone.setAttribute("aria-invalid", "true");
+  return valid;
+}
+phone.addEventListener("input", () => checkPhone(!phoneError.hidden));
+phone.addEventListener("change", () => checkPhone(true));
+phone.addEventListener("blur", () => checkPhone(!!phone.value || !phoneError.hidden));
+phone.addEventListener("invalid", () => checkPhone(true));
+document.addEventListener("languagechange", () => checkPhone(!phoneError.hidden));
+
 $("#inquiryForm").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (!checkPhone(true)) {
+    phone.focus();
+    return;
+  }
   const en = document.documentElement.lang === "en";
   const value = (id) => {
     const field = $("#" + id);
