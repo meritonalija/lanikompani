@@ -1,6 +1,6 @@
 const english = {
   title: "LANI KOMPANI — Doors, windows & facades",
-  description: "For 25 years, LANI KOMPANI has made and installed PVC and aluminium windows and doors. Discover our workshop in Orizare and projects in Austria.",
+  description: "LANI KOMPANI has 25 years of experience making PVC and aluminium windows and doors in Orizare, with installations in Germany and Austria.",
   language: "Language",
   home: "LANI KOMPANI — Home",
   skip: "Skip to content",
@@ -37,8 +37,8 @@ const english = {
   workshop_text: "We make PVC and aluminium windows and doors in our workshop in Orizare. Our team measures on site, builds each unit to order and handles the installation.",
   workshop_photo: "Window profiles on the assembly line",
   photo_note: "Illustrative photo",
-  project_location: "Wels and Vienna, Austria",
-  project_text: "In both cities, we installed Schüco 82 mm windows with aluminium cladding on the outside, along with roller shutters and blinds.",
+  project_location: "International experience",
+  project_text: "Our team has installed windows and doors from our Orizare workshop in both Germany and Austria.",
   gallery_heading: "A <em>closer look</em>",
   prev_image: "Previous image",
   next_image: "Next image",
@@ -122,7 +122,7 @@ const english = {
 
 const macedonian = {
   title: "LANI KOMPANI — Врати, прозорци и фасади",
-  description: "LANI KOMPANI има 25 години искуство во производство и монтажа на ПВЦ и алуминиумски врати и прозорци. Нашата работилница во Оризаре и проекти во Австрија.",
+  description: "LANI KOMPANI има 25 години искуство во производство на ПВЦ и алуминиумски врати и прозорци во Оризаре, со монтажи и во Германија и Австрија.",
   language: "Јазик",
   home: "LANI KOMPANI — Почетна",
   skip: "Прескокни до содржината",
@@ -159,8 +159,8 @@ const macedonian = {
   workshop_text: "Во нашата работилница во Оризаре изработуваме ПВЦ и алуминиумски врати и прозорци. Нашиот тим зема мерки на објектот, го изработува секој елемент по нарачка и ја врши монтажата.",
   workshop_photo: "Обработка на прозорски профили на производна линија",
   photo_note: "Илустративна фотографија",
-  project_location: "Велс и Виена, Австрија",
-  project_text: "Во двата града монтиравме прозорци Schüco 82 mm со надворешна алуминиумска облога, како и ролетни и жалузини.",
+  project_location: "Меѓународно искуство",
+  project_text: "Во Германија и Австрија нашиот тим има монтирано врати и прозорци изработени во нашата работилница во Оризаре.",
   gallery_heading: "Системите <em>одблиску</em>",
   prev_image: "Претходна фотографија",
   next_image: "Следна фотографија",
@@ -244,7 +244,7 @@ const macedonian = {
 
 const german = {
   title: "LANI KOMPANI — Türen, Fenster und Fassaden",
-  description: "LANI KOMPANI fertigt und montiert seit 25 Jahren Fenster und Türen aus Kunststoff und Aluminium. Unsere Werkstatt in Orizare und Projekte in Österreich.",
+  description: "LANI KOMPANI fertigt seit 25 Jahren Fenster und Türen aus Kunststoff und Aluminium in Orizare. Unser Team montiert auch in Deutschland und Österreich.",
   language: "Sprache",
   home: "LANI KOMPANI — Startseite",
   skip: "Zum Inhalt springen",
@@ -281,8 +281,8 @@ const german = {
   workshop_text: "In unserer Werkstatt in Orizare fertigen wir Fenster und Türen aus Kunststoff und Aluminium. Unser Team nimmt vor Ort Maß, fertigt jedes Element nach Ihren Vorgaben und übernimmt die Montage.",
   workshop_photo: "Fensterprofile in der Fertigung",
   photo_note: "Beispielfoto",
-  project_location: "Wels und Wien, Österreich",
-  project_text: "In beiden Städten haben wir Schüco-Fenster mit 82 mm Bautiefe und außenliegenden Aluminium-Deckschalen montiert, dazu Rollläden und Jalousien.",
+  project_location: "Internationale Erfahrung",
+  project_text: "Unser Team hat auch in Deutschland und Österreich Fenster und Türen aus unserer Werkstatt in Orizare montiert.",
   gallery_heading: "Systeme <em>im Detail</em>",
   prev_image: "Vorheriges Bild",
   next_image: "Nächstes Bild",
