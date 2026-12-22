@@ -3,6 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+      // Handle refresh before the browser restores scroll or follows a section link.
+      (() => {
+        const entry = performance.getEntriesByType("navigation")[0];
+        const reload = entry ? entry.type === "reload" : performance.navigation?.type === 1;
+        if (!reload) return;
+
+        const previous = history.scrollRestoration;
+        if (previous) history.scrollRestoration = "manual";
+        if (location.hash) {
+          history.replaceState(history.state, "", location.pathname + location.search);
+        }
+        window.addEventListener("pageshow", () => {
+          requestAnimationFrame(() => {
+            if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            if (previous) history.scrollRestoration = previous;
+          });
+        }, { once: true });
+      })();
+    </script>
     <title>LANI KOMPANI — Dyer, dritare &amp; fasada</title>
     <meta
       name="description"

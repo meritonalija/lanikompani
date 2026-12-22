@@ -45,6 +45,19 @@ const models = [
         0,
       );
     await page.goto(base, { waitUntil: "networkidle" });
+    const refreshAtTop = async () => {
+      assert(await page.evaluate(() => window.scrollY > 0));
+      const { pathname, search } = new URL(page.url());
+      await page.reload({ waitUntil: "networkidle" });
+      assert.equal(page.url(), new URL(pathname + search, base).href);
+      assert.equal(await page.evaluate(() => window.scrollY), 0);
+      assert.equal(await page.locator(".quick-whatsapp").isVisible(), false);
+    };
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await refreshAtTop();
+    await page.locator('#navigation a[href="#kontakti"]').click();
+    await page.waitForURL("**/#kontakti");
+    await refreshAtTop();
     assert.equal(await page.locator(".system-tabs,[data-product]").count(), 0);
     assert.equal(
       (await page.locator("#facadeHeading").textContent()).trim(),
@@ -81,6 +94,12 @@ const models = [
       }
     }
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + "/index.html?profile=kommerling-88-md#oferte", {
+      waitUntil: "networkidle",
+    });
+    await refreshAtTop();
+    assert.equal(await page.locator("#userService").inputValue(), "Kömmerling 88 MD");
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
     for (const id of featured) {
       assert(await page.locator("#profile-" + id).isVisible());
       assert.equal(
