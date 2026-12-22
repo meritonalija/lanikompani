@@ -293,19 +293,6 @@
   align-items: center;
 }
 .lock-title {grid-area: title;}
-.locking .lock-title .tagline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 3px 13px;
-}
-.lock-origin {
-  color: var(--copy);
-  font-size: clamp(12px,1vw,15px);
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-}
 .locking .lock-title .display {font-size: min(5.25vw, 82px);}
 .lock-title .display em {display: block;}
 .lock-note {
