@@ -13,12 +13,14 @@
     <link rel="icon" href="images/logo.png" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="installation-demo.css?v=excellence1" />
+    <link rel="stylesheet" href="showcase.css?v=2" />
     <script type="module" src="installation-demo.js?v=intro82"></script>
-    <script src="translations.js?v=excellence1" defer=""></script>
+    <script src="translations.js?v=architecture1" defer=""></script>
     <script src="profiles-data.js" defer=""></script>
     <script src="profile-view.js" defer=""></script>
-    <script src="catalog.js" defer=""></script>
-    <script src="script.js" defer=""></script>
+    <script src="catalog.js?v=architecture1" defer=""></script>
+    <script src="script.js?v=architecture1" defer=""></script>
+    <script src="showcase.js?v=2" defer=""></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Kalo te përmbajtja</a>
@@ -76,424 +78,314 @@
           </div>
         </div>
       </section>
-      <section class="profile-catalog section-pad" id="profilet">
-        <div class="catalog-mobile-title">
-          <h2 data-i18n="catalog_mobile_title">Profilet PVC</h2>
-          <a href="#sistemet"
-            ><span data-i18n="continue_below">Vazhdo poshtë</span> ↓</a
-          >
-        </div>
-        <div class="section-heading reveal">
-          <div class="section-kicker">
-            <span class="micro" data-i18n="catalog_kicker">KATALOGU PVC</span>
+      <section class="lk-section paper" id="profilet" aria-labelledby="profilesHeading">
+        <div class="measure">
+          <div class="spread-head" data-enter>
+            <h2 class="display" id="profilesHeading" data-i18n="systems_title" data-i18n-html="true">Profilet <em>PVC</em></h2>
+            <a class="inline-link" id="otherProfiles" href="profilet/profilet-e-tjera.html"><span data-i18n="other_profiles">Profilet e tjera</span> →</a>
           </div>
-          <h2 data-i18n="catalog_title" data-i18n-html="true">
-            Schüco 82.<br />Kömmerling 88.
-          </h2>
-          <p data-i18n="catalog_intro">
-            Dy sistemet kryesore bashkë. Profilet e tjera shfaqen me radhë në
-            një faqe të vetme.
-          </p>
-        </div>
-
-        <div class="profile-cards" id="profileCards"></div>
-        <a
-          id="otherProfiles"
-          class="button button-primary all-other-profiles"
-          href="profilet/profilet-e-tjera.html"
-          ><span data-i18n="other_profiles">Profilet e tjera</span> →</a
-        >
-        <noscript
-          ><p>
-            Ju lutem aktivizoni JavaScript për katalogun interaktiv. Për
-            profilet Schüco dhe Kömmerling na kontaktoni në +389 71 442 821.
-          </p></noscript
-        >
-      </section>
-      <section
-        class="facade-section section-pad"
-        id="sistemet"
-        aria-labelledby="facadeHeading"
-      >
-        <div class="facade-layout">
-          <figure class="facade-photo reveal">
-            <img
-              id="facadeImage"
-              src="images/foto_1788828133911.webp"
-              alt="Ndërtesë me fasadë xhami"
-              loading="lazy"
-            />
-          </figure>
-          <div class="facade-copy reveal">
-            <span class="eyebrow" data-i18n="facade_kicker"
-              >XHAM · ALUMINI</span
-            >
-            <h2 id="facadeHeading" data-i18n="facade_heading">
-              Fasada strukturale
-            </h2>
-            <p data-i18n="facade_description">
-              Fasadat strukturale kombinojnë panelet e xhamit me një
-              nënstrukturë alumini, për një pamje të vazhdueshme të objektit.
-              Lloji i xhamit, sistemi i fiksimit dhe detajet e montimit
-              përcaktohen sipas projektit.
-            </p>
-            <a class="text-link" id="facadeQuote" href="#oferte"
-              ><span data-i18n="facade_quote">Kërko ofertë për fasadë</span>
-              ↗</a
-            >
-          </div>
-        </div>
-      </section>
-      <section class="philosophy section-pad" id="filozofia">
-        <div class="about-image reveal">
-          <img
-            src="images/foto_1788829214409.jpg"
-            alt="Përpunimi i profileve të dritareve në ambient prodhimi"
-            loading="lazy"
-          />
-        </div>
-        <div class="about-copy reveal">
-          <span class="eyebrow" data-i18n="about_kicker">LANI KOMPANI</span>
-          <h2 data-i18n="statement" data-i18n-html="true">
-            Cilësi që e shihni.<br />Komfort që e ndieni.
-          </h2>
-          <p data-i18n="about_text">
-            Nga përzgjedhja e profilit deri te montimi, kujdesemi që çdo detaj
-            t’i përshtatet hapësirës suaj. Dyer, dritare dhe fasada PVC e
-            alumini, me komunikim të drejtpërdrejtë dhe vëmendje në çdo hap.
-          </p>
-          <ul class="about-features">
-            <li data-i18n="value1">Profile gjermane dhe evropiane</li>
-            <li data-i18n="value2">Izolim termik dhe akustik</li>
-            <li data-i18n="value3">Matje, prodhim dhe montim</li>
-          </ul>
-          <a class="text-link" href="#oferte"
-            ><span data-i18n="talk">Bisedoni me ne</span> ↗</a
-          >
+          <div id="profileCards"></div>
+          <noscript><p>Për profilet Schüco dhe Kömmerling na kontaktoni në <a href="tel:+38971442821">+389 71 442 821</a>.</p></noscript>
         </div>
       </section>
 
-      <section class="collection section-pad" id="koleksioni">
-        <div class="section-heading reveal">
-          <div class="section-kicker reveal">
-            <span class="micro" data-i18n="collection_kicker">NGA AFËR</span>
-          </div>
-          <h2 data-i18n="collection_title" data-i18n-html="true">
-            Dizajni takohet<br />me funksionalitetin.
-          </h2>
-          <p data-i18n="collection_desc">
-            Pamje dhe detaje nga sistemet e xhamit, PVC-së dhe aluminit.
-          </p>
-        </div>
-        <div class="gallery">
-          <button
-            class="gallery-card gallery-large reveal"
-            data-gallery="images/foto_1788828133911.webp"
-          >
-            <div class="gallery-img">
-              <img
-                src="images/foto_1788828133911.webp"
-                alt="Arkitekturë me fasadë strukturore xhami"
-                loading="lazy"
-              /><span class="gallery-open">↗</span>
+      <section class="lk-section facade-story" id="sistemet" aria-labelledby="facadeHeading">
+        <div class="facade-view" data-scene="facade">
+          <img id="facadeImage" src="images/foto_1788828133911.webp" width="1000" height="707"
+            loading="lazy" decoding="async" alt="Fasadë me panele xhami dhe strukturë alumini" data-alt-en="Glass panels on an aluminium facade">
+          <div class="measure">
+            <div class="facade-text" data-enter>
+              <span class="tagline" data-i18n="facade_kicker">Xham dhe alumin</span>
+              <h2 class="display" id="facadeHeading" data-i18n="facade_heading">Fasada strukturale</h2>
+              <p data-i18n="facade_lead">Panelet e xhamit mbështeten në një strukturë alumini. Për çdo objekt përcaktojmë llojin e xhamit, fiksimin dhe detajet e montimit.</p>
+              <a class="inline-link" id="facadeQuote" href="#oferte"><span data-i18n="facade_quote">Kërko ofertë për fasadë</span> ↗</a>
             </div>
-            <div class="gallery-caption">
-              <h3 data-i18n="gallery1">Fasada xhami &amp; alumini</h3>
-            </div></button
-          ><button
-            class="gallery-card gallery-small reveal"
-            data-gallery="images/foto_1788828304789.jpg"
-          >
-            <div class="gallery-img">
-              <img
-                src="images/foto_1788828304789.jpg"
-                alt="Detaj i dritares së hapur PVC"
-                loading="lazy"
-              /><span class="gallery-open">↗</span>
-            </div>
-            <div class="gallery-caption">
-              <h3 data-i18n="gallery2">Dritare PVC</h3>
-            </div>
-          </button>
-        </div>
-      </section>
-      <section class="buying-guide section-pad" id="udhezuesi">
-        <div class="section-heading reveal">
-          <div class="section-kicker">
-            <span class="micro" data-i18n="guide_kicker"
-              >ZGJIDHNI ME INFORMACION</span
-            >
           </div>
-          <h2 data-i18n="guide_title" data-i18n-html="true">
-            Dritarja e mirë është<br />më shumë se profili.
-          </h2>
-          <p data-i18n="guide_intro">
-            Rezultati vjen nga bashkëpunimi i profilit, xhamit, mekanizmit dhe
-            montimit. Këto janë katër pjesët që ia vlen t’i diskutoni.
-          </p>
-        </div>
-        <div class="guide-grid">
-          <article>
-            <span>01</span>
-            <h3 data-i18n="guide_frame">Profili &amp; hermetizimi</h3>
-            <p data-i18n="guide_frame_desc">
-              Thellësia dhe koncepti AS/AD/MD përshkruajnë sistemin. Numri i
-              dhomave, përforcimi dhe përmasat kontrollohen për variantin
-              konkret.
-            </p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3 data-i18n="guide_glass">Xhami &amp; distancieri</h3>
-            <p data-i18n="guide_glass_desc">
-              Dy apo tri fletë xhami, veshje low-e, gaz izolues dhe kontroll
-              diellor zgjidhen sipas orientimit dhe nevojave të objektit.
-            </p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3 data-i18n="guide_hardware">Mekanizmi &amp; hapja</h3>
-            <p data-i18n="guide_hardware_desc">
-              Hapje anësore, kip ose rrëshqitëse: mekanizmi dhe pesha e xhamit
-              duhet të jenë të përshtatshme për përmasat e elementit.
-            </p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3 data-i18n="guide_install">Matja &amp; montimi</h3>
-            <p data-i18n="guide_install_desc">
-              Matja në objekt, fiksimi dhe izolimi i nyjes me murin ndikojnë në
-              funksionim po aq sa përzgjedhja e profilit.
-            </p>
-          </article>
-        </div>
-        <div class="thermal-explainer">
-          <div>
-            <span>Uf</span>
-            <p data-i18n="uf_desc">
-              Përshkruan kalimin e nxehtësisë përmes kornizës.
-            </p>
-          </div>
-          <div>
-            <span>Ug</span>
-            <p data-i18n="ug_desc">
-              Përshkruan kalimin e nxehtësisë përmes xhamit.
-            </p>
-          </div>
-          <div>
-            <span>Uw</span>
-            <p data-i18n="uw_desc">
-              Përshkruan dritaren e plotë: kornizë, xham dhe lidhjen në skaj.
-            </p>
-          </div>
-          <p data-i18n="thermal_note">
-            Më e ulët do të thotë më pak kalim nxehtësie. Uf nuk duhet paraqitur
-            si Uw. Vlerat konkrete jepen për konfigurimin dhe përmasat
-            përkatëse.
-          </p>
-        </div>
-        <div class="process-line">
-          <h3 data-i18n="process_heading">Nga kërkesa te montimi</h3>
-          <ol>
-            <li>
-              <b>01</b
-              ><span data-i18n="process_1">Konsultim për projektin</span>
-            </li>
-            <li>
-              <b>02</b
-              ><span data-i18n="process_2">Matje &amp; ofertë teknike</span>
-            </li>
-            <li>
-              <b>03</b
-              ><span data-i18n="process_3">Përgatitje &amp; prodhim</span>
-            </li>
-            <li>
-              <b>04</b><span data-i18n="process_4">Montim &amp; kontroll</span>
-            </li>
-          </ol>
         </div>
       </section>
 
-      <section class="quote section-pad" id="oferte">
-        <div class="quote-copy reveal">
-          <span class="micro" data-i18n="quote_kicker"
-            >LE TË FLASIM PËR PROJEKTIN TUAJ</span
-          >
-          <h2 data-i18n="quote_title" data-i18n-html="true">
-            Tregoni idenë.<br />Ne kujdesemi për detajet.
-          </h2>
-          <p data-i18n="quote_desc">
-            Na dërgoni përmasat orientuese dhe produktin që ju intereson. E
-            vazhdojmë bisedën së bashku.
-          </p>
-          <a href="tel:+38971442821" class="quote-phone"
-            >+389 71 442 821 <span>↗</span></a
-          >
-        </div>
-        <form id="inquiryForm" class="quote-form">
-          <div class="form-top">
-            <span class="micro" data-i18n="form_title">Kërkoni një ofertë</span
-            ><span>↗</span>
+      <section id="udhezuesi" class="lk-section handbook" aria-labelledby="guideHeading">
+        <div class="measure">
+          <h2 class="display" id="guideHeading" data-enter data-i18n="choose_window" data-i18n-html="true">Si ta zgjidhni <em>dritaren?</em></h2>
+          <div class="manual" data-scene="guide" data-step="0">
+            <div class="drawing" aria-hidden="true">
+              <div class="elevation">
+                <svg viewBox="0 0 620 452" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <defs>
+                    <pattern id="drawingHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                      <path d="M0 0V5" stroke="currentColor" opacity=".6" stroke-width="1.5"/>
+                    </pattern>
+                    <linearGradient id="drawingPane" x1="0" x2=".95" y1="0" y2="1">
+                      <stop stop-color="#99d7ed" stop-opacity=".39"/>
+                      <stop offset=".51" stop-color="#99d7ed" stop-opacity=".1"/>
+                      <stop offset="1" stop-color="#99d7ed" stop-opacity=".24"/>
+                    </linearGradient>
+                  </defs>
+                  <g stroke-width=".82" opacity=".55" stroke-dasharray="16 5 2 5">
+                    <path d="M44 52H576M44 390H576M80 14V430M540 14V430M310 15V430"/>
+                  </g>
+                  <g class="dimension-lines" stroke="#c8f2ff">
+                    <path d="M80 37V14M540 37V14M73 25H547M75 30l10-10m450 10 10-10M555 52h23m-23 338h23M568 45V397m-6-339 12-12m-12 350 12-12"/>
+                    <path d="M100 379v49m202-49v49m16-49v49m202-49v49M92 418H528m-433 5 10-10m192 10 10-10m6 10 10-10m192 10 10-10"/>
+                  </g>
+                  <g class="outer-frame">
+                    <path fill="url(#drawingHatch)" fill-rule="evenodd" d="M80 52H540V390H80ZM100 72V370H302V72ZM318 72V370H520V72Z"/>
+                    <path d="M80 52H540V390H80Z M86 58H534V384H86Z M95 67H525V375H95Z"/>
+                    <path d="M100 72H302V370H100Z M318 72H520V370H318ZM306 67V375M314 67V375"/>
+                    <path d="M80 52l28 28m-28 310 28-28m432-310-28 28m28 310-28-28M292 80l14-13m-14 295 14 13"/>
+                  </g>
+                  <path d="M104 76H298V366H104Z M109 81H293V361H109Z"/>
+                  <g stroke="none" fill="url(#drawingPane)" class="pane">
+                    <path d="M109 81H293V361H109Z"/>
+                    <path opacity=".56" d="M109 220 220 81h44L109 275Zm0 74L280 81h10L109 307Z"/>
+                  </g>
+                  <path d="M181 226l30-30m-22 41 35-35m-20 39 13-13" class="glass-mark"/>
+                  <path d="M54 390H565V398H54ZM75 398v5h471v-5" stroke-width="1.2"/>
+                  <g class="hinges" fill="#1c3947">
+                    <rect x="520" y="94" width="9" height="33" rx="2"/>
+                    <rect x="520" y="315" width="9" height="33" rx="2"/>
+                    <path d="M520 104h9m-9 13h9m-9 208h9m-9 13h9"/>
+                  </g>
+                </svg>
+                <div class="casement">
+                  <svg viewBox="0 0 212 304" fill="none" stroke="currentColor" stroke-width="1.25">
+                    <path d="M1 1H211V303H1Z" fill="#182a34"/>
+                    <path d="M6 6H206V298H6Z M20 20H192V284H20Z M26 26H186V278H26Z M1 1l25 25m185-25-25 25m25 277-25-25M1 303l25-25"/>
+                    <g class="pane" stroke="none" fill="url(#drawingPane)">
+                      <path d="M26 26H186V278H26Z"/>
+                      <path opacity=".56" d="M26 145 122 26h41L26 197Zm0 70L177 26h9v3L26 229Z"/>
+                    </g>
+                    <path d="M85 162l30-30m-22 41 35-35m-20 39 13-13" class="glass-mark"/>
+                    <path d="M186 26 26 152 186 278" stroke-dasharray="6 5" opacity=".5"/>
+                    <g class="latch" fill="#203b47">
+                      <rect x="7" y="137" width="12" height="30" rx="3"/>
+                      <path class="lever" fill="#c7ebf8" d="M9.5 151a3.5 3.5 0 0 1 7 0v32a3.5 3.5 0 0 1-7 0Z"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="glazing-study study">
+                <div class="glazing-block">
+                  <span class="sheet"></span>
+                  <span class="glass-spacer"></span>
+                  <span class="sheet"></span>
+                  <span class="glass-spacer"></span>
+                  <span class="sheet"></span>
+                </div>
+              </div>
+              <div class="hardware-study study">
+                <div class="hardware-art">
+                  <div class="mechanism">
+                    <div class="reveal-frame">
+                      <b class="keep top"></b><b class="keep middle"></b><b class="keep low"></b>
+                      <b class="joint"></b><b class="joint"></b>
+                    </div>
+                    <i class="stay"></i>
+                    <div class="moving-part">
+                      <div class="fitting-edge">
+                        <b class="roller top"></b><b class="roller middle"></b><b class="roller low"></b>
+                      </div>
+                      <div class="upper-edge"></div>
+                      <div class="window-face">
+                        <div class="gasket-pane"></div>
+                        <i class="lock-point" style="left:5%;top:15%"></i><i class="lock-point" style="left:5%;top:84%"></i><i class="lock-point" style="left:50%;top:5%"></i><i class="lock-point" style="left:50%;top:95%"></i><i class="lock-point" style="left:95%;top:50%"></i>
+                        <div class="lever-base"><i></i></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="grip-closeup">
+                    <svg viewBox="0 0 220 300" fill="none">
+                      <defs>
+                        <linearGradient id="metalBevel" x2="1" y2=".16">
+                          <stop stop-color="#7c8a91"/><stop offset=".1" stop-color="#f3f7f9"/>
+                          <stop offset=".42" stop-color="#b2bcc0"/><stop offset=".87" stop-color="#e5eaec"/>
+                          <stop offset="1" stop-color="#5f6d75"/>
+                        </linearGradient>
+                        <linearGradient id="metalFace" x2=".8" y2="1">
+                          <stop stop-color="#fcfdfd"/><stop offset=".48" stop-color="#c7d0d5"/><stop offset="1" stop-color="#95a1a8"/>
+                        </linearGradient>
+                        <linearGradient id="brushedSteel" x2="0" y2="1">
+                          <stop stop-color="#424c55"/><stop offset=".3" stop-color="#9daab0"/><stop offset=".56" stop-color="#f6fafb"/>
+                          <stop offset=".7" stop-color="#d6e0e4"/><stop offset="1" stop-color="#66727a"/>
+                        </linearGradient>
+                        <linearGradient id="handleSteel">
+                          <stop stop-color="#545f67"/><stop offset=".07" stop-color="#c3cdd3"/>
+                          <stop offset=".14" stop-color="#fcfdff"/><stop offset=".27" stop-color="#f9fafb"/>
+                          <stop offset=".67" stop-color="#c2cbd1"/><stop offset=".9" stop-color="#929ea6"/>
+                          <stop offset="1" stop-color="#636e76"/>
+                        </linearGradient>
+                        <radialGradient id="handlePin" cx=".32" cy=".23" r=".8">
+                          <stop stop-color="#fefefe"/><stop offset="1" stop-color="#9ba7b0"/>
+                        </radialGradient>
+                      </defs>
+                      <g class="dial">
+                        <path d="M70 24a126 126 0 0 1 0 252" stroke="#668692" stroke-width="1.25" stroke-dasharray="1.8 5.2"/>
+                        <path d="M154 65l9-9m-9 178 9 9" stroke="#87b2c4" stroke-width="1.7"/>
+                        <circle cx="70" cy="276" r="5"/>
+                        <circle cx="196" cy="150" r="5"/>
+                        <circle cx="70" cy="24" r="5"/>
+                      </g>
+                      <rect x="47" y="92" width="57" height="121" rx="20" fill="#0c151b"/>
+                      <rect x="44" y="88" width="56" height="123" rx="20" fill="url(#metalBevel)"/>
+                      <rect x="44" y="88" width="52" height="120" rx="18" fill="url(#metalFace)" stroke="#f5f8f9" stroke-width="1.4"/>
+                      <rect x="47" y="91" width="46" height="114" rx="15" stroke="#83929e" opacity=".48"/>
+                      <circle cx="70" cy="150" r="22" fill="url(#brushedSteel)"/>
+                      <circle cx="70" cy="150" r="18" fill="#28323c"/>
+                      <g class="main-grip">
+                        <path d="M52 150a18 18 0 0 1 36 0c0 21-6 28-6 42l1 58c0 11-4 14-13 14s-14-4-14-13l2-60c0-15-6-26-6-41Z" fill="#0a1219" opacity=".46" transform="translate(5 4)"/>
+                        <path d="M52 150a18 18 0 0 1 36 0c0 21-6 28-6 42l1 58c0 11-4 14-13 14s-14-4-14-13l2-60c0-15-6-26-6-41Z" fill="url(#handleSteel)" stroke="#adb7be" stroke-width=".75"/>
+                        <path d="M57 149c0 14 5 30 5 41l-2 59q0 9 8 10" stroke="white" stroke-width="1.7" opacity=".74"/>
+                        <circle cx="70" cy="150" r="11" fill="#546169" stroke="#f0f6fa"/>
+                        <circle cx="70" cy="150" r="9" fill="url(#handlePin)"/>
+                        <path d="M69 146h2v8h-2z" fill="#515c63"/>
+                      </g>
+                    </svg>
+                    <div class="turn-value"><span>0°</span><span>90°</span><span>180°</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="guide-notes">
+              <article class="guide-note is-current">
+                <span>01</span>
+                <div>
+                  <h3 data-i18n="guide_frame">Profili dhe hermetizimi</h3>
+                  <p data-i18n="frame_note">Profili mban xhamin dhe mekanizmin. Shikoni thellësinë, përforcimin dhe guarnicionet që mbyllin hapësirën mes kornizës dhe krahut.</p>
+                </div>
+              </article>
+              <article class="guide-note">
+                <span>02</span>
+                <div>
+                  <h3 data-i18n="glass_parts">Tri shtresa xhami</h3>
+                  <p data-i18n="glass_explained">Mes tri fletëve ka dy hapësira izoluese. Distancierët i mbajnë fletët në largësinë e duhur. Veshjen e xhamit e zgjedhim sipas diellit që merr dhoma.</p>
+                </div>
+              </article>
+              <article class="guide-note">
+                <span>03</span>
+                <div>
+                  <h3 data-i18n="hardware_down">Mbyllja në disa pika</h3>
+                  <p data-i18n="hardware_down_note">Kur doreza kthehet poshtë, kunjat metalike kapen te pllakat e kornizës. Krahu ngjeshet mbi guarnicionet në disa pika përgjatë perimetrit.</p>
+                </div>
+              </article>
+              <article class="guide-note">
+                <span>04</span>
+                <div>
+                  <h3 data-i18n="hardware_across">Hapja anash</h3>
+                  <p data-i18n="hardware_across_note">Me dorezën në pozicion horizontal, mekanizmi i liron pikat e mbylljes. Krahu hapet nga brenda dhe mbështetet te menteshat anësore.</p>
+                </div>
+              </article>
+              <article class="guide-note">
+                <span>05</span>
+                <div>
+                  <h3 data-i18n="hardware_up">Ajrosja me kip</h3>
+                  <p data-i18n="hardware_up_note">Te sistemi me hapje anash dhe kip, mbylleni krahun para se ta ktheni dorezën lart. Pjesa e sipërme anohet nga brenda për ajrosje, ndërsa pjesa e poshtme qëndron e fiksuar.</p>
+                </div>
+              </article>
+              <article class="guide-note">
+                <span>06</span>
+                <div>
+                  <h3 data-i18n="guide_install">Matja dhe montimi</h3>
+                  <p data-i18n="fitting_note">Matjet i bëjmë në objekt. Gjatë montimit kontrollojmë nivelin, fiksimin në mur dhe izolimin përreth kornizës.</p>
+                </div>
+              </article>
+            </div>
           </div>
-          <div class="form-grid">
-            <label
-              ><span data-i18n="name">Emri dhe mbiemri *</span
-              ><input
-                name="name"
-                id="userName"
-                autocomplete="name"
-                required=""
-                placeholder="Emri juaj"
-                data-i18n-ph="name_ph" /></label
-            ><label
-              ><span data-i18n="phone">Telefoni *</span
-              ><input
-                name="phone"
-                id="userPhone"
-                type="tel"
-                autocomplete="tel"
-                required=""
-                placeholder="+389 …" /></label
-            ><label
-              ><span data-i18n="city">Qyteti</span
-              ><input
-                name="city"
-                id="userCity"
-                autocomplete="address-level2"
-                placeholder="Qyteti juaj"
-                data-i18n-ph="city_ph" /></label
-            ><label
-              ><span data-i18n="service">Sistemi *</span
-              ><select name="service" id="userService" required="">
-                <option value="" data-i18n="choose">Zgjidhni sistemin</option>
-                <option>Schüco LivIng 82 MD</option>
-                <option>Kömmerling 76 MD</option>
-                <option value="Dyer &amp; dritare ALU" data-i18n="alu_doors">
-                  Dyer &amp; dritare ALU
-                </option>
-                <option value="Panorama" data-i18n="sliding">
-                  Sisteme panoramike
-                </option>
-                <option value="Fasada" data-i18n="facades">Fasada</option>
-                <option value="Roleta / Alubond" data-i18n="shutters">
-                  Roleta / Alubond
-                </option>
-                <option value="Projekt i plotë" data-i18n="full_project">
-                  Projekt i plotë
-                </option>
-              </select></label
-            ><label
-              ><span data-i18n="width">Gjerësia (cm)</span
-              ><input
-                id="userWidth"
-                type="number"
-                min="1"
-                max="100000"
-                placeholder="—" /></label
-            ><label
-              ><span data-i18n="height">Lartësia (cm)</span
-              ><input
-                id="userHeight"
-                type="number"
-                min="1"
-                max="100000"
-                placeholder="—" /></label
-            ><label class="full"
-              ><span data-i18n="notes">Pak më shumë për projektin</span
-              ><textarea
-                id="userNotes"
-                rows="2"
-                placeholder="Ideja, sasia ose ndonjë detaj tjetër…"
-                data-i18n-ph="notes_ph"
-              ></textarea>
-            </label>
-          </div>
-          <details class="quote-options">
-            <summary data-i18n="optional_details">
-              Detaje shtesë për një ofertë më të qartë (opsionale)
-            </summary>
-            <div class="form-grid">
-              <label
-                ><span data-i18n="quantity">Numri i njësive</span
-                ><input
-                  id="userQuantity"
-                  type="number"
-                  min="1"
-                  max="10000"
-                  placeholder="1" /></label
-              ><label
-                ><span data-i18n="finish">Ngjyra e dëshiruar</span
-                ><select id="userFinish">
-                  <option value="" data-i18n="advise_me">Më këshilloni</option>
-                  <option value="E bardhë" data-i18n="white">E bardhë</option>
-                  <option value="Antracit" data-i18n="anthracite">
-                    Antracit
-                  </option>
-                  <option value="Efekt druri" data-i18n="wood">
-                    Efekt druri
-                  </option>
-                  <option value="Sipas projektit" data-i18n="custom_finish">
-                    Sipas projektit
-                  </option>
-                </select></label
-              ><label
-                ><span data-i18n="glazing">Paketa e xhamit</span
-                ><select id="userGlazing">
-                  <option value="" data-i18n="advise_me">Më këshilloni</option>
-                  <option value="Dy fletë xhami" data-i18n="double_glazing">
-                    Dy fletë xhami
-                  </option>
-                  <option value="Tri fletë xhami" data-i18n="triple_glazing">
-                    Tri fletë xhami
-                  </option>
-                </select></label
-              ><label
-                ><span data-i18n="project_type">Lloji i projektit</span
-                ><select id="userProject">
-                  <option value="" data-i18n="choose_optional">Zgjidhni</option>
-                  <option value="Ndërtim i ri" data-i18n="new_build">
-                    Ndërtim i ri
-                  </option>
-                  <option value="Rinovim" data-i18n="renovation">
-                    Rinovim
-                  </option>
-                  <option value="Objekt afarist" data-i18n="commercial">
-                    Objekt afarist
-                  </option>
-                </select></label
-              >
+          <details class="heat-index disclosure">
+            <summary><span data-i18n="heat_title">Çfarë tregojnë vlerat Uf, Ug dhe Uw?</span><i aria-hidden="true"></i></summary>
+            <div class="heat-explanation">
+              <dl>
+                <div><dt>Uf</dt><dd data-i18n="heat_frame">Kalimin e nxehtësisë përmes kornizës.</dd></div>
+                <div><dt>Ug</dt><dd data-i18n="heat_glass">Kalimin e nxehtësisë përmes xhamit.</dd></div>
+                <div><dt>Uw</dt><dd data-i18n="heat_whole">Kalimin e nxehtësisë përmes dritares së plotë, përfshirë skajet e xhamit.</dd></div>
+              </dl>
+              <p data-i18n="heat_note">Sa më e ulët të jetë vlera, aq më pak nxehtësi kalon. Për të krahasuar dy dritare, shikoni Uw për të njëjtat përmasa dhe konfigurim.</p>
             </div>
           </details>
-          <button class="submit-button" type="submit" data-channel="whatsapp">
-            <span data-i18n="send">Vazhdo në WhatsApp</span
-            ><span>↗</span></button
-          ><button
-            class="email-button"
-            type="submit"
-            data-channel="email"
-            data-i18n="send_email"
-          >
-            Ose dërgo me email ↗
-          </button>
-          <p class="form-note" data-i18n="form_note">
-            Kërkesa hapet në WhatsApp ose email. Ju e konfirmoni dërgimin atje.
-          </p>
-        </form>
-      </section>
-      <section class="faq section-pad">
-        <div class="section-kicker">
-          <span class="micro" data-i18n="faq_kicker">PYETJE TË SHPESHTA</span
-          ><span>+</span>
         </div>
-        <div class="faq-grid">
-          <h2 data-i18n="faq_title" data-i18n-html="true">
-            Ju ndihmojmë<br />të zgjidhni më lehtë.
-          </h2>
-          <div>
-            <details>
+      </section>
+
+      <section class="lk-section paper workshop" id="filozofia" aria-labelledby="aboutHeading">
+        <div class="measure split">
+          <div class="workshop-photo" data-scene="photo">
+            <img src="images/foto_1788829214409.jpg" alt="Përpunimi i profileve në prodhim" data-alt-en="Window profiles on the assembly line"
+                 width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
+          <div class="workshop-text">
+            <div data-enter>
+              <span class="tagline" data-i18n="workshop_name">Lani Kompani · Orizare</span>
+              <h2 class="display" id="aboutHeading" data-i18n="workshop_title" data-i18n-html="true">Nga matja<br><em>te montimi.</em></h2>
+              <p class="intro" data-i18n="workshop_text">Në Orizare prodhojmë dyer dhe dritare prej PVC-je dhe alumini. Ekipi ynë i merr masat në objekt, përgatit çdo element në punishte dhe e monton në vend.</p>
+            </div>
+            <ol class="workflow" data-scene="process">
+              <li><span data-i18n="process_1">Konsultimi për projektin</span></li>
+              <li><span data-i18n="process_2">Matjet dhe oferta</span></li>
+              <li><span data-i18n="process_3">Përgatitja dhe prodhimi</span></li>
+              <li><span data-i18n="process_4">Montimi dhe kontrolli</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="lk-section paper portfolio" id="koleksioni" aria-labelledby="galleryHeading">
+        <div class="measure">
+          <div class="spread-head" data-enter>
+            <h2 class="display" id="galleryHeading" data-i18n="gallery_heading" data-i18n-html="true">Sistemet <em>nga afër</em></h2>
+            <div class="paging">
+              <span class="folio" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="round" data-turn="-1" aria-label="Fotoja e mëparshme" data-label-en="Previous image">←</button>
+              <button type="button" class="round" data-turn="1" aria-label="Fotoja tjetër" data-label-en="Next image">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="filmstrip" data-enter>
+          <button class="slide" data-gallery="images/foto_1788828508241.webp" type="button">
+            <span class="slide-picture">
+              <img src="images/foto_1788828508241.webp" alt="Dritare të mëdha me pamje nga qyteti" data-alt-en="Large windows overlooking the city" loading="lazy" decoding="async">
+              <span class="zoom-mark" aria-hidden="true"></span>
+            </span>
+            <span class="slide-title" data-i18n="view_0">Dritare panoramike</span>
+          </button>
+          <button class="slide" data-gallery="images/foto_1788827375791.jpg" type="button">
+            <span class="slide-picture">
+              <img src="images/foto_1788827375791.jpg" alt="Dyer rrëshqitëse prej alumini me pamje nga oborri" data-alt-en="Aluminium sliding doors opening onto a courtyard" loading="lazy" decoding="async">
+              <span class="zoom-mark" aria-hidden="true"></span>
+            </span>
+            <span class="slide-title" data-i18n="view_1">Dyer rrëshqitëse</span>
+          </button>
+          <button class="slide" data-gallery="images/foto_1788828304789.jpg" type="button">
+            <span class="slide-picture">
+              <img src="images/foto_1788828304789.jpg" alt="Detaj i krahut të hapur të një dritareje të bardhë" data-alt-en="Detail of an open white window sash" loading="lazy" decoding="async">
+              <span class="zoom-mark" aria-hidden="true"></span>
+            </span>
+            <span class="slide-title" data-i18n="view_2">Dritare PVC</span>
+          </button>
+          <button class="slide shutter-sample" data-gallery="images/foto_1788828668962.webp" type="button">
+            <span class="slide-picture">
+              <img src="images/foto_1788828668962.webp" alt="Pamje në prerje e një rolete alumini" data-alt-en="Cutaway of an aluminium roller shutter" loading="lazy" decoding="async">
+              <span class="zoom-mark" aria-hidden="true"></span>
+            </span>
+            <span class="slide-title" data-i18n="view_3">Roleta alumini</span>
+          </button>
+          <button class="slide" data-gallery="images/foto_1788828133911.webp" type="button">
+            <span class="slide-picture">
+              <img src="images/foto_1788828133911.webp" alt="Fasadë me panele xhami dhe strukturë alumini" data-alt-en="Glass panels on an aluminium facade" loading="lazy" decoding="async">
+              <span class="zoom-mark" aria-hidden="true"></span>
+            </span>
+            <span class="slide-title" data-i18n="view_4">Fasada xhami</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="lk-section paper questions" id="pyetjet" aria-labelledby="faqHeading">
+        <div class="measure split">
+          <div data-enter>
+            <h2 class="display" id="faqHeading" data-i18n="questions_title" data-i18n-html="true">Pyetje <em>të shpeshta</em></h2>
+          </div>
+          <div class="answers" data-enter>
+            <details class="disclosure" name="faqs">
               <summary>
                 <span data-i18n="faq1">Si ta zgjedh sistemin e duhur?</span
-                ><span>+</span>
+                ><i aria-hidden="true"></i>
               </summary>
               <p data-i18n="faq1_desc">
                 Zgjedhja varet nga hapësira, izolimi që kërkoni dhe dizajni. Na
@@ -501,11 +393,11 @@
                 panoramike sipas projektit tuaj.
               </p>
             </details>
-            <details>
+            <details class="disclosure" name="faqs">
               <summary>
                 <span data-i18n="faq2"
                   >A mjaftojnë matjet e mia për ofertë?</span
-                ><span>+</span>
+                ><i aria-hidden="true"></i>
               </summary>
               <p data-i18n="faq2_desc">
                 Matjet orientuese na ndihmojnë të përgatisim një vlerësim
@@ -513,33 +405,31 @@
                 prodhimit.
               </p>
             </details>
-            <details>
+            <details class="disclosure" name="faqs">
               <summary>
                 <span data-i18n="faq3">Sa kohë kërkon realizimi?</span
-                ><span>+</span>
+                ><i aria-hidden="true"></i>
               </summary>
               <p data-i18n="faq3_desc">
                 Afati varet nga sistemi, sasia dhe kompleksiteti i projektit. E
                 përcaktojmë së bashku gjatë konfirmimit të ofertës.
               </p>
             </details>
-            <details>
+            <details class="disclosure" name="faqs">
               <summary>
                 <span data-i18n="faq4"
                   >Cili është dallimi mes AS/AD dhe MD?</span
-                ><span>+</span>
+                ><i aria-hidden="true"></i>
               </summary>
               <p data-i18n="faq4_desc">
-                AS/AD përdorin vulosje në ndalesë; MD shton një guarnicion
-                qendror në konceptin e sistemit. Dallimi nuk duhet ngatërruar me
-                numrin e dhomave ose me trashësinë e xhamit.
+                Sistemet AS dhe AD përdorin guarnicione në ndalesat e kornizës dhe të krahut. Sistemet MD kanë edhe një guarnicion në qendër të profilit.
               </p>
             </details>
-            <details>
+            <details class="disclosure" name="faqs">
               <summary>
                 <span data-i18n="faq5"
                   >A është profili 88 mm gjithmonë zgjedhja më e mirë?</span
-                ><span>+</span>
+                ><i aria-hidden="true"></i>
               </summary>
               <p data-i18n="faq5_desc">
                 Thellësia është vetëm një pjesë e zgjedhjes. Duhet parë xhami,
@@ -547,11 +437,11 @@
                 Vlerësimi bëhet për dritaren e plotë.
               </p>
             </details>
-            <details>
+            <details class="disclosure" name="faqs">
               <summary>
                 <span data-i18n="faq6"
                   >A i marr të njëjtat vlera izolimi me çdo xham?</span
-                ><span>+</span>
+                ><i aria-hidden="true"></i>
               </summary>
               <p data-i18n="faq6_desc">
                 Jo. Uf i përket kornizës, Ug xhamit dhe Uw dritares së plotë.
@@ -559,10 +449,10 @@
                 Uw.
               </p>
             </details>
-            <details>
+            <details class="disclosure" name="faqs">
               <summary>
                 <span data-i18n="faq7">Si duhet mirëmbajtur dritarja?</span
-                ><span>+</span>
+                ><i aria-hidden="true"></i>
               </summary>
               <p data-i18n="faq7_desc">
                 Pastroni profilet dhe guarnicionet me mjete të buta dhe
@@ -570,19 +460,175 @@
                 ndiqni udhëzimin e prodhuesit për mekanizmat.
               </p>
             </details>
-            <details>
+            <details class="disclosure" name="faqs">
               <summary>
                 <span data-i18n="faq8"
                   >Pse mund të shfaqet kondensim në xham?</span
-                ><span>+</span>
+                ><i aria-hidden="true"></i>
               </summary>
               <p data-i18n="faq8_desc">
                 Kondensimi lidhet me lagështinë, temperaturën e sipërfaqes dhe
-                ajrosjen. Vendndodhja e tij në xham ka rëndësi; shkaku
+                ajrosjen. Vendndodhja e tij në xham ka rëndësi. Shkaku
                 vlerësohet sipas rastit dhe nuk përcaktohet vetëm nga profili.
               </p>
             </details>
           </div>
+        </div>
+      </section>
+
+      <section class="lk-section inquiry" id="oferte" aria-labelledby="quoteHeading">
+        <div class="measure split">
+          <div class="inquiry-text" data-enter>
+            <h2 class="display" id="quoteHeading" data-i18n="ask_quote" data-i18n-html="true">Kërkoni<br><em>një ofertë.</em></h2>
+            <p class="intro" data-i18n="inquiry_text">Për një vlerësim fillestar mjaftojnë përmasat e përafërta. Matjet përfundimtare i bëjmë në objekt para prodhimit.</p>
+            <div class="inquiry-contact">
+              <a class="direct" href="tel:+38971442821">+389 71 442 821 ↗</a>
+              <a class="inline-link" href="https://wa.me/38971442821" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            </div>
+          </div>
+          <form id="inquiryForm" class="enquiry-form">
+            <div class="fields">
+              <label
+                ><span data-i18n="name">Emri dhe mbiemri *</span
+                ><input
+                  name="name"
+                  id="userName"
+                  autocomplete="name"
+                  required=""
+                  placeholder="Emri juaj"
+                  data-i18n-ph="name_ph" /></label
+              ><label
+                ><span data-i18n="phone">Telefoni *</span
+                ><input
+                  name="phone"
+                  id="userPhone"
+                  type="tel"
+                  autocomplete="tel"
+                  required=""
+                  placeholder="+389 …" /></label
+              ><label
+                ><span data-i18n="city">Qyteti</span
+                ><input
+                  name="city"
+                  id="userCity"
+                  autocomplete="address-level2"
+                  placeholder="Qyteti juaj"
+                  data-i18n-ph="city_ph" /></label
+              ><label
+                ><span data-i18n="service">Sistemi *</span
+                ><select name="service" id="userService" required="">
+                  <option value="" data-i18n="choose">Zgjidhni sistemin</option>
+                  <option>Schüco LivIng 82 MD</option>
+                  <option>Kömmerling 76 MD</option>
+                  <option value="Dyer &amp; dritare ALU" data-i18n="alu_doors">
+                    Dyer &amp; dritare ALU
+                  </option>
+                  <option value="Panorama" data-i18n="sliding">
+                    Sisteme panoramike
+                  </option>
+                  <option value="Fasada" data-i18n="facades">Fasada</option>
+                  <option value="Roleta / Alubond" data-i18n="shutters">
+                    Roleta / Alubond
+                  </option>
+                  <option value="Projekt i plotë" data-i18n="full_project">
+                    Projekt i plotë
+                  </option>
+                </select></label
+              ><label
+                ><span data-i18n="width">Gjerësia (cm)</span
+                ><input
+                  id="userWidth"
+                  type="number"
+                  min="1"
+                  max="100000"
+                  placeholder="—" /></label
+              ><label
+                ><span data-i18n="height">Lartësia (cm)</span
+                ><input
+                  id="userHeight"
+                  type="number"
+                  min="1"
+                  max="100000"
+                  placeholder="—" /></label
+              ><label class="full"
+                ><span data-i18n="notes">Shënime</span
+                ><textarea
+                  id="userNotes"
+                  rows="2"
+                  placeholder="P.sh. 3 dritare dhe një derë ballkoni"
+                  data-i18n-ph="notes_ph"
+                ></textarea>
+              </label>
+            </div>
+            <details class="quote-options disclosure">
+              <summary><span data-i18n="optional_details">Detaje shtesë (opsionale)</span><i aria-hidden="true"></i></summary>
+              <div class="fields">
+                <label
+                  ><span data-i18n="quantity">Numri i njësive</span
+                  ><input
+                    id="userQuantity"
+                    type="number"
+                    min="1"
+                    max="10000"
+                    placeholder="1" /></label
+                ><label
+                  ><span data-i18n="finish">Ngjyra e dëshiruar</span
+                  ><select id="userFinish">
+                    <option value="" data-i18n="advise_me">Më këshilloni</option>
+                    <option value="E bardhë" data-i18n="white">E bardhë</option>
+                    <option value="Antracit" data-i18n="anthracite">
+                      Antracit
+                    </option>
+                    <option value="Efekt druri" data-i18n="wood">
+                      Efekt druri
+                    </option>
+                    <option value="Sipas projektit" data-i18n="custom_finish">
+                      Sipas projektit
+                    </option>
+                  </select></label
+                ><label
+                  ><span data-i18n="glazing">Paketa e xhamit</span
+                  ><select id="userGlazing">
+                    <option value="" data-i18n="advise_me">Më këshilloni</option>
+                    <option value="Dy fletë xhami" data-i18n="double_glazing">
+                      Dy fletë xhami
+                    </option>
+                    <option value="Tri fletë xhami" data-i18n="triple_glazing">
+                      Tri fletë xhami
+                    </option>
+                  </select></label
+                ><label
+                  ><span data-i18n="project_type">Lloji i projektit</span
+                  ><select id="userProject">
+                    <option value="" data-i18n="choose_optional">Zgjidhni</option>
+                    <option value="Ndërtim i ri" data-i18n="new_build">
+                      Ndërtim i ri
+                    </option>
+                    <option value="Rinovim" data-i18n="renovation">
+                      Rinovim
+                    </option>
+                    <option value="Objekt afarist" data-i18n="commercial">
+                      Objekt afarist
+                    </option>
+                  </select></label
+                >
+              </div>
+            </details>
+            <button class="send-message" type="submit" data-channel="whatsapp">
+              <span data-i18n="send">Vazhdo në WhatsApp</span
+              ><span>↗</span></button
+            ><button
+              class="send-email"
+              type="submit"
+              data-channel="email"
+              data-i18n="send_email"
+            >
+              Vazhdo me email ↗
+            </button>
+            <p class="confirmation-note" data-i18n="form_note">
+              Dërgimin e konfirmoni në WhatsApp ose në aplikacionin e emailit.
+            </p>
+          </form>
         </div>
       </section>
     </main>
@@ -598,51 +644,47 @@
         ></path></svg
       ><span data-i18n="whatsapp_help">Na shkruani</span></a
     >
-    <footer class="footer section-pad" id="kontakti">
-      <div class="footer-columns">
-        <a class="wordmark" href="#ballina"
-          ><img src="images/logo.png" alt="" width="44" height="44" /><span
-            >LANI <b>KOMPANI</b
-            ><small data-i18n="brand_line">DYER · DRITARE · FASADA</small></span
-          ></a
-        >
-        <div>
-          <span class="micro" data-i18n="location">NA GJENI</span
-          ><a
-            href="https://maps.google.com/?q=Orizare+Likove"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="address"
-            >Orizare, Komuna e Likovës ↗</a
-          >
-          <p data-i18n="hours">E hënë – E shtunë / 08:00 – 18:00</p>
+    <footer class="lk-section contact" id="kontakti">
+      <div class="measure">
+        <div class="directory">
+          <div>
+            <h2 class="tagline" data-i18n="nav_contact">Kontakti</h2>
+            <a href="tel:+38971442821">+389 71 442 821</a>
+            <a href="tel:+38978299914">+389 78 299 914</a>
+            <a href="mailto:lanikompani5@gmail.com">lanikompani5@gmail.com</a>
+          </div>
+          <div>
+            <h2 class="tagline" data-i18n="location">Na gjeni</h2>
+            <a href="https://maps.google.com/?q=Orizare+Likove" target="_blank" rel="noopener noreferrer" data-i18n="address">Orizare, Komuna e Likovës ↗</a>
+            <p data-i18n="hours">E hënë – E shtunë / 08:00 – 18:00</p>
+          </div>
+          <div>
+            <h2 class="tagline" data-i18n="connect">Lidhuni me ne</h2>
+            <a href="https://wa.me/38971442821" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a href="#profilet" data-i18n="nav_products">Produktet</a>
+            <a href="#oferte" data-i18n="start">Kërko ofertë</a>
+          </div>
+          <a class="round" href="#header" aria-label="Kthehu në krye" data-label-en="Back to top">↑</a>
         </div>
-        <div>
-          <span class="micro" data-i18n="nav_contact">KONTAKTI</span
-          ><a href="tel:+38971442821">+389 71 442 821</a
-          ><a href="tel:+38978299914">+389 78 299 914</a
-          ><a href="mailto:lanikompani5@gmail.com">lanikompani5@gmail.com</a>
+        <div class="signature" aria-hidden="true" data-scene="signature"><span>LANI <b>KOMPANI</b></span></div>
+        <div class="legal">
+          <span>© <span id="year">2026</span> LANI KOMPANI</span>
+          <span data-i18n="footer_end">Dyer. Dritare. Fasada.</span>
         </div>
-        <div>
-          <span class="micro" data-i18n="connect">LIDHUNI ME NE</span
-          ><a
-            href="https://wa.me/38971442821"
-            target="_blank"
-            rel="noopener noreferrer"
-            >WhatsApp ↗</a
-          ><a href="#profilet" data-i18n="nav_products">Produktet</a
-          ><a href="#oferte" data-i18n="start">Kërko ofertë</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span id="year">2026</span> LANI KOMPANI</span
-        ><span data-i18n="footer_end">Dyer. Dritare. Fasada.</span
-        ><span>OR / MK</span>
       </div>
     </footer>
-    <dialog id="galleryDialog" aria-label="Pamje e zmadhuar">
-      <button class="dialog-close" aria-label="Mbyll fotografinë">×</button
-      ><img src="images/foto_1788828133911.webp" alt="" />
+    <dialog id="galleryDialog" aria-label="Pamje e zmadhuar" data-label-en="Enlarged image">
+      <div class="lightbox">
+        <button class="dialog-close round" type="button" aria-label="Mbyll fotografinë" data-label-en="Close image" autofocus>×</button>
+        <img alt="">
+        <div class="lightbox-bottom">
+          <span class="photo-name" aria-live="polite"></span>
+          <div class="paging">
+            <button type="button" class="round" data-turn="-1" aria-label="Fotoja e mëparshme" data-label-en="Previous image">←</button>
+            <button type="button" class="round" data-turn="1" aria-label="Fotoja tjetër" data-label-en="Next image">→</button>
+          </div>
+        </div>
+      </div>
     </dialog>
     <div class="scroll-progress" aria-hidden="true"></div>
   </body>

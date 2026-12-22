@@ -5,23 +5,32 @@
   const featured = featuredIds.map((id) =>
     profileCatalog.find((p) => p.id === id),
   );
-  const technicalBreakpoint = matchMedia("(min-width:801px)");
-  technicalBreakpoint.addEventListener("change", (event) =>
-    document.querySelectorAll(".profile-technical").forEach((detail) => {
-      detail.open = event.matches;
-    }),
-  );
-  const en = () => document.documentElement.lang === "en";
   function renderCatalog() {
-    $("#profileCards").innerHTML = featured
-      .map((p) =>
-        view.render(p, {
-          en: en(),
-          active: true,
-          technicalOpen: technicalBreakpoint.matches,
-        }),
-      )
-      .join("");
+    const root = $("#profileCards");
+    const open = new Set([...root.querySelectorAll(".profile-technical[open]")]
+      .map(node => node.closest("article").id));
+    const en = document.documentElement.lang === "en";
+    root.innerHTML = featured.map(p => view.render(p, {
+      en, technicalOpen: open.has("profile-" + p.id),
+    })).join("");
+
+    // Keep the same reference images, highlights and data as the detail pages.
+    for (const p of featured) {
+      const card = $("#profile-" + p.id);
+      const picture = card.querySelector(".profile-cutaway-button");
+      const specs = card.querySelector(".profile-technical");
+      const title = card.querySelector("h3");
+      const quote = card.querySelector(".profile-quote");
+      specs.querySelector("summary").after(card.querySelector(".profile-feature-list"));
+      specs.querySelector("summary span").textContent = en ? "Specifications" : "Të dhënat teknike";
+      quote.setAttribute("aria-label", quote.textContent.trim() + " · " + view.name(p));
+      picture.querySelector(".cutaway-zoom").remove();
+      picture.insertAdjacentHTML("afterbegin",
+        '<span class="depth" aria-hidden="true">' + p.depth + '<small>mm</small></span>');
+      picture.insertAdjacentHTML("beforeend", '<span class="zoom-mark" aria-hidden="true"></span>');
+      card.replaceChildren(title, picture, specs, quote);
+      card.setAttribute("data-enter", "");
+    }
     document.dispatchEvent(new Event("catalogrender"));
   }
   document.addEventListener("click", (event) => {

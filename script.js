@@ -27,55 +27,15 @@ document.addEventListener("keydown", (e) => {
 matchMedia("(min-width: 801px)").addEventListener("change", (e) => {
   if (e.matches) closeMenu();
 });
-const observer = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    }),
-  { threshold: 0.12 },
-);
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-document.body.classList.add("js-ready");
-let scrollQueued = false;
-function updateScroll() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  $(".scroll-progress").style.width =
-    (max > 0 ? (scrollY / max) * 100 : 0) + "%";
-  scrollQueued = false;
-}
-addEventListener(
-  "scroll",
-  () => {
-    if (!scrollQueued) {
-      scrollQueued = true;
-      requestAnimationFrame(updateScroll);
-    }
-  },
-  { passive: true },
-);
-updateScroll();
-const gallery = $("#galleryDialog");
-let galleryTrigger;
-document.addEventListener("click", (event) => {
-  const btn = event.target.closest("[data-gallery]");
-  if (!btn) return;
-  galleryTrigger = btn;
-  gallery.querySelector("img").src = btn.dataset.gallery;
-  gallery.querySelector("img").alt = btn.querySelector("img").alt;
-  gallery.showModal();
-});
-$(".dialog-close").addEventListener("click", () => gallery.close());
-gallery.addEventListener("click", (e) => {
-  if (e.target === gallery) gallery.close();
-});
-gallery.addEventListener("close", () => galleryTrigger?.focus());
 $("#inquiryForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const en = document.documentElement.lang === "en";
-  const value = (id) => $("#" + id).value.trim();
+  const value = (id) => {
+    const field = $("#" + id);
+    if (field.value && field.tagName === "SELECT")
+      return field.selectedOptions[0].textContent.trim();
+    return field.value.trim();
+  };
   const fields = en
     ? [
         "Name",

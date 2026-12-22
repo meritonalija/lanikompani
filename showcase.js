@@ -1,0 +1,205 @@
+(() => {
+  const one = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = t => Math.max(0, Math.min(1, t));
+
+  // Localise accessible labels without replacing buttons or losing focus.
+  const labels = all("[data-label-en], [data-alt-en]").map(node => {
+    const attr = node.hasAttribute("data-label-en") ? "aria-label" : "alt";
+    return { node, attr, sq: node.getAttribute(attr), en: node.dataset.labelEn || node.dataset.altEn };
+  });
+  function localise() {
+    const en = document.documentElement.lang === "en";
+    labels.forEach(item => item.node.setAttribute(item.attr, en ? item.en : item.sq));
+  }
+  localise();
+  document.addEventListener("languagechange", localise);
+
+  // The strip is a native horizontal scroller. Leave vertical gestures to the page.
+  const strip = one(".filmstrip");
+  const slides = all(".slide");
+  const turns = all(".portfolio [data-turn]");
+  const counter = one(".folio");
+  let selected = -1;
+  let positions = [];
+  function measureStrip() {
+    const start = slides[0].offsetLeft;
+    const limit = strip.scrollWidth - strip.clientWidth;
+    positions = slides.map(item => Math.min(limit, item.offsetLeft - start));
+    readStrip();
+  }
+  function readStrip() {
+    const x = strip.scrollLeft;
+    const index = positions.reduce((a, p, i) =>
+      Math.abs(p - x) < Math.abs(positions[a] - x) ? i : a, 0);
+    if (selected === index) return;
+    selected = index;
+    const digits = n => String(n).padStart(2, "0");
+    counter.textContent = digits(index + 1) + " / " + digits(slides.length);
+    turns[0].disabled = index === 0;
+    turns[1].disabled = index === slides.length - 1;
+  }
+  function moveTo(i, animate = true) {
+    if (i < 0 || i >= slides.length) return;
+    strip.scrollTo({
+      left: positions[i],
+      behavior: animate && !motion.matches ? "smooth" : "instant"
+    });
+  }
+  measureStrip();
+  new ResizeObserver(measureStrip).observe(strip);
+  strip.addEventListener("scroll", readStrip, { passive: true });
+  turns.forEach(btn => btn.addEventListener("click", () => moveTo(selected + Number(btn.dataset.turn))));
+  strip.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const i = slides.indexOf(e.target) + (e.key === "ArrowRight" ? 1 : -1);
+    if (slides[i]) {
+      slides[i].focus({ preventScroll: true });
+      moveTo(i);
+    }
+  });
+  strip.addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) moveTo(slides.indexOf(e.target));
+  });
+
+  // One accessible viewer for the two catalogue photos and the collection.
+  const dialog = one("#galleryDialog");
+  const photo = dialog.querySelector("img");
+  const caption = dialog.querySelector(".photo-name");
+  let current, group;
+  function displayPhoto(button) {
+    current = button;
+    photo.alt = button.querySelector("img").alt;
+    photo.src = button.dataset.gallery;
+    caption.textContent = button.querySelector(".slide-title")?.textContent ||
+      button.closest("article").querySelector("h3").textContent;
+  }
+  function advance(dir) {
+    displayPhoto(group[(group.indexOf(current) + dir + group.length) % group.length]);
+  }
+  document.addEventListener("click", event => {
+    const btn = event.target.closest("[data-gallery]");
+    if (!btn) return;
+    group = slides.includes(btn) ? slides : all("#profileCards [data-gallery]");
+    displayPhoto(btn);
+    dialog.showModal();
+  });
+  dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+    const control = event.target.closest("[data-turn]");
+    if (control) advance(Number(control.dataset.turn));
+  });
+  dialog.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      advance(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  let finger;
+  photo.addEventListener("touchstart", e => {
+    finger = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  photo.addEventListener("touchend", e => {
+    if (!finger || window.visualViewport?.scale > 1) return;
+    const dx = e.changedTouches[0].clientX - finger.clientX;
+    const dy = e.changedTouches[0].clientY - finger.clientY;
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) advance(dx < 0 ? 1 : -1);
+    finger = null;
+  }, { passive: true });
+  dialog.addEventListener("close", () => {
+    if (group === slides) moveTo(slides.indexOf(current), false);
+    current.focus({ preventScroll: true });
+  });
+
+  // All copy stays visible without JS. Start a reveal only on entry.
+  const entrance = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      if (!motion.matches && !target.matches(":focus-within")) {
+        target.classList.add("arriving");
+        target.addEventListener("animationend", () => target.classList.remove("arriving"), {once:true});
+      }
+      entrance.unobserve(target);
+    }
+  });
+  all("[data-enter]").forEach(node => entrance.observe(node));
+
+  // Read geometry first, then update just the artwork in view.
+  const guide = one(".manual");
+  const notes = all(".guide-note");
+  const picture = one(".drawing");
+  // A turn-and-tilt sash must seat in the frame before changing axes.
+  let seatTimer;
+  function showStage(index) {
+    const before = Number(guide.dataset.step);
+    clearTimeout(seatTimer);
+    const changeAxis = (before === 3 && index === 4) || (before === 4 && index === 3);
+    guide.classList.toggle("returning", changeAxis && !motion.matches);
+    if (changeAxis && !motion.matches) {
+      seatTimer = setTimeout(() => guide.classList.remove("returning"), 320);
+    }
+    guide.dataset.step = String(index);
+    notes.forEach((note, i) => note.classList.toggle("is-current", index === i));
+  }
+  const progress = one(".scroll-progress");
+  const quick = one(".quick-whatsapp");
+  // Below the introduction, keep the fixed link clear of controls and text.
+  const products = one("#profilet");
+  let quickIsCompact = false;
+  const sections = new Set();
+  let frame = 0;
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+  function paint() {
+    frame = 0;
+    const vh = innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    const changes = [];
+    const compact = products.getBoundingClientRect().top < vh - 20;
+    if (quickIsCompact !== compact) {
+      quickIsCompact = compact;
+      changes.push(() => quick.classList.toggle("below-intro", compact));
+    }
+    for (const node of sections) {
+      if (node === guide) {
+        const drawing = picture.getBoundingClientRect();
+        const marker = Math.min(vh * .84, Math.max(vh * .5, drawing.bottom + vh * .15));
+        const stacked = innerWidth <= 760;
+        const anchor = stacked ? marker : Math.min(vh * .42, 400);
+        const boxes = notes.map(item => item.getBoundingClientRect());
+        const index = boxes.reduce((last, rect, i) => rect.top <= anchor ? i : last, 0);
+        if (guide.dataset.step !== String(index)) {
+          changes.push(() => showStage(index));
+        }
+        continue;
+      }
+      if (motion.matches) continue;
+      const rect = node.getBoundingClientRect();
+      const travelled = clamp((vh - rect.top) / (vh + rect.height));
+      const enter = clamp((vh - rect.top) / Math.min(rect.height, vh * .73));
+      changes.push(() => {
+        node.style.setProperty("--pan", travelled.toFixed(4));
+        node.style.setProperty("--arrive", (1 - enter).toFixed(4));
+      });
+    }
+    progress.style.transform = "scaleX(" + (max > 0 ? clamp(scrollY / max) : 0) + ")";
+    changes.forEach(update => update());
+  }
+  const active = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting) sections.add(target);
+      else sections.delete(target);
+    }
+    schedule();
+  }, {rootMargin: "60px 0px"});
+  all("[data-scene]").forEach(node => active.observe(node));
+  addEventListener("scroll", schedule, {passive:true});
+  addEventListener("resize", schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  motion.addEventListener("change", schedule);
+  schedule();
+})();
