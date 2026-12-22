@@ -271,9 +271,9 @@
 
   const progress = one(".scroll-progress");
   const quick = one(".quick-whatsapp");
-  // Below the introduction, keep the fixed link clear of controls and text.
+  // Reveal the shortcut once it fits entirely over the first product section.
   const products = one("#profilet");
-  let quickIsCompact = false;
+  let quickVisible = false;
   const sections = new Set();
   let frame = 0;
   function schedule() {
@@ -285,10 +285,10 @@
     const max = document.documentElement.scrollHeight - vh;
     const changes = [];
     trackStrip(changes);
-    const compact = products.getBoundingClientRect().top < vh - 20;
-    if (quickIsCompact !== compact) {
-      quickIsCompact = compact;
-      changes.push(() => quick.classList.toggle("below-intro", compact));
+    const showQuick = products.getBoundingClientRect().top <= vh - 96;
+    if (quickVisible !== showQuick) {
+      quickVisible = showQuick;
+      changes.push(() => quick.classList.toggle("below-intro", showQuick));
     }
     for (const node of sections) {
       if (node === lock) {

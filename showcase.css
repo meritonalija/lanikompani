@@ -540,16 +540,33 @@
 .inquiry .direct svg {font-size:.68em;}
 .inquiry-contact {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 24px;}
 .inquiry-contact .inline-link {gap:8px; margin-top:12px;}
-.quick-whatsapp.below-intro {
-  right: max(10px, 3vw - 23px);
-  width:46px;
-  height:46px;
-  padding:0;
-  justify-content:center;
+.quick-whatsapp {
+  right: max(10px, 3vw - 23px, env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  justify-content: center;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 3px 14px #091d2230, 0 0 0 1px #ffffff45;
 }
-.quick-whatsapp.below-intro > span {position:absolute; clip-path:inset(100%);}
-@media (max-width:1099px) {
-  .quick-whatsapp.below-intro {visibility:hidden; pointer-events:none;}
+.quick-whatsapp.below-intro {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}
+.quick-whatsapp > span {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quick-whatsapp.below-intro { transition: opacity .2s ease-out; }
 }
 .fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 30px;}
 .fields label {min-width:0;display:block;letter-spacing:.005em;font-size:13px;font-weight:500;}
@@ -740,7 +757,9 @@ html:has(#galleryDialog[open]) { overflow:hidden; }
   .directory div a,.directory p {font-size:16px;}
   .directory .tagline {margin-bottom:8px;}
   .legal {font-size:11px; padding:19px 0 10px;}
-  .contact {padding-bottom:30px;}
+  /* Keep the floating shortcut clear of the primary action and footer text. */
+  .enquiry-form .send-message {display:flex; width:min(100%, 100vw - 128px); margin-inline:auto;}
+  .contact {padding-bottom:calc(70px + env(safe-area-inset-bottom, 0px));}
 }
 @media (max-width: 560px) {
   .lk-section { --gutter:clamp(18px, 5.8vw, 28px); }
