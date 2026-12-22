@@ -349,14 +349,20 @@
     mask-image: none;
   }
 }
-@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 9/10) {
+@media (min-width:480px) and (min-aspect-ratio: 3/5) and (max-aspect-ratio: 9/10) {
   .lock-visual {
     -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 94%, transparent);
     mask-image: linear-gradient(90deg, transparent, black 8%, black 94%, transparent);
   }
 }
-@media (max-height:559px) and (max-width:479px) {
-  .lock-visual {width: min(100%,.47 * var(--scene-height));}
+/* Keep the crop and edge fade independent of a moving mobile toolbar. */
+@media (max-width:479px) {
+  .lock-visual {
+    width: min(100%, clamp(.47 * var(--scene-height), var(--scene-height) - 260px, .55 * var(--scene-height)));
+    --fade: clamp(0px, 100vw - .55 * var(--scene-height), 8%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(90deg, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+  }
 }
 @media (min-width:480px) and (max-width:760px) and (min-aspect-ratio: 901/1000),
        (max-height:479px) and (min-width:480px) {

@@ -159,60 +159,65 @@
   });
   all("[data-enter]").forEach(node => entrance.observe(node));
 
-  // Each packet holds 15 consecutive WebPs and a table of byte offsets.
-  // Only the requested view is decoded. Fast swipes skip unneeded frames.
+  // One lightweight sheet covers the whole movement while the full-resolution
+  // WebPs arrive. A slow packet never blocks a later frame or changes the layout.
   const lock = one(".locking");
   const lockStage = one(".lock-stage");
   const lockCanvas = one(".lock-visual canvas");
-  const lockCtx = lockCanvas.getContext("2d", {alpha: false});
-  const packets = new Map();
-  const views = 120;
-  const perPacket = 15;
-  let requested = 0, shown = 0, decoding = false;
-  let canTrack = false, nearLock = false;
-  function packet(index) {
-    if (!packets.has(index)) {
-      const task = fetch("lock-" + index + ".bin").then(async response => {
+  const lockCtx = lockCanvas.getContext("2d", { alpha: false });
+  const views = 120, perPacket = 15;
+  const packets = new Map(), ready = new Map(), decoding = new Set();
+  const failed = new Set();
+  let sheet, sheetReady = false, canTrack = false, nearLock = false;
+  let settling = 0;
+  let wanted = -1, direction = 1, shown = 0, sharp = true;
+  let plan = [], progressFrame = NaN, lastTick = 0;
+
+  function loadSheet() {
+    if (sheet) return;
+    const image = new Image();
+    sheet = image;
+    image.decoding = "async";
+    image.src = "lock-scrub.webp";
+    image.decode().then(() => {
+      if (image !== sheet) return;
+      sheetReady = true;
+      schedule();
+    }, () => {
+      // The original frames can also play independently.
+      if (sheet === image) sheet = null;
+    });
+  }
+
+  async function fetchPacket(index) {
+    if (index < 0 || index >= views / perPacket || packets.has(index)) return;
+    packets.set(index, null);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch("lock-" + index + ".bin");
         if (!response.ok) throw new Error(response.statusText);
         const bytes = await response.arrayBuffer();
         const offsets = new Uint32Array(bytes, 0, perPacket + 1);
         if (offsets[perPacket] !== bytes.byteLength) throw new Error("Incomplete frames");
         const data = new Blob([bytes]);
-        return Array.from(offsets.slice(0,-1), (start,i) => data.slice(start, offsets[i+1], "image/webp"));
-      }).catch(() => {
-        packets.delete(index);
-        return null;
-      });
-      packets.set(index, task);
+        const frames = Array.from(offsets.slice(0, -1), (start, i) =>
+          data.slice(start, offsets[i + 1], "image/webp"));
+        packets.set(index, frames);
+        decodeAhead();
+        return;
+      } catch {
+        if (!nearLock || !canTrack) break;
+      }
     }
-    return packets.get(index);
+    // Keep the motion sheet and the sticky section if the connection drops.
+    // Try the original frames again on the next visit to this section.
+    packets.set(index, false);
   }
-  function prepareLock() {
-    if (!nearLock || !canTrack) return;
-    const i = Math.max(0, Math.floor((requested - 1) / perPacket));
-    packet(i);
-    if (i < views / perPacket - 1) packet(i + 1);
-    if (i > 0) packet(i - 1);
-  }
-  function setLockMode() {
-    canTrack = !!lockCtx && !motion.matches && room;
-    lock.classList.toggle("has-travel", canTrack);
-    if (!canTrack) {
-      lockCanvas.hidden = true;
-      requested = shown = 0;
-      packets.clear();
-    }
-    prepareLock();
-    schedule();
-  }
-  new IntersectionObserver(([entry]) => {
-    nearLock = entry.isIntersecting;
-    prepareLock();
-  }, {rootMargin: "1000px 0px"}).observe(lock);
+
   async function decodeLock(blob) {
     if (window.createImageBitmap) {
       try { return await createImageBitmap(blob); }
-      catch { /* Use the browser's image decoder on older WebKit versions. */ }
+      catch { /* Older WebKit can decode the same WebP as an image. */ }
     }
     const url = URL.createObjectURL(blob);
     try {
@@ -224,57 +229,141 @@
       URL.revokeObjectURL(url);
     }
   }
-  function showLockFrame(id) {
-    shown = id;
-    lockCanvas.hidden = id === 0;
+
+  // Only two decoders may run at once. Completion populates the cache, never
+  // the canvas, so a late frame cannot overwrite a more recent scroll position.
+  function decodeAhead() {
+    if (settling) return;
+    for (const id of plan) {
+      if (decoding.size >= 2) return;
+      if (ready.has(id) || decoding.has(id) || failed.has(id)) continue;
+      const frames = packets.get(Math.floor((id - 1) / perPacket));
+      if (!frames) continue;
+      decoding.add(id);
+      decodeLock(frames[(id - 1) % perPacket]).then(view => {
+        if (plan.includes(id)) {
+          ready.set(id, view);
+          if (wanted === id) schedule();
+        } else view.close?.();
+      }, () => failed.add(id)).finally(() => {
+        decoding.delete(id);
+        decodeAhead();
+      });
+    }
   }
-  async function drawLock() {
-    if (decoding || !canTrack || shown === requested) return;
-    const id = requested;
-    if (id === 0) {
-      showLockFrame(0);
+
+  function planFrames(id) {
+    if (wanted === id) return;
+    if (wanted >= 0) direction = Math.sign(id - wanted);
+    else direction = id === views ? -1 : 1;
+    wanted = id;
+    // On a fast fling use a consistent resolution instead of alternating
+    // between sharp and soft views. The sheet still follows every paint.
+    const fast = sheetReady && id > 0 && id < views && (settling || !ready.has(id));
+    clearTimeout(settling);
+    settling = fast ? setTimeout(() => {
+      settling = 0;
+      decodeAhead();
+      schedule();
+    }, 80) : 0;
+    // Keep nearby frames in both directions, with a bias toward the swipe.
+    plan = [0, 1, 2, -1, 3, -2].map(d => id + d * direction)
+      .filter(n => n > 0 && n <= views);
+    for (const [n, view] of ready) {
+      if (!plan.includes(n)) {
+        view.close?.();
+        ready.delete(n);
+      }
+    }
+    const i = Math.max(0, Math.floor((id - 1) / perPacket));
+    fetchPacket(i);
+    fetchPacket(i + direction);
+    fetchPacket(i - direction);
+    decodeAhead();
+  }
+
+  function releaseLock() {
+    clearTimeout(settling);
+    settling = 0;
+    plan = [];
+    wanted = -1;
+    progressFrame = NaN;
+    for (const view of ready.values()) view.close?.();
+    ready.clear();
+    failed.clear();
+    for (const [i, frames] of packets) if (frames === false) packets.delete(i);
+    sheet = null;
+    sheetReady = false;
+  }
+
+  function setLockMode() {
+    canTrack = !!lockCtx && !motion.matches && room;
+    lock.classList.toggle("has-travel", canTrack);
+    if (!canTrack) {
+      lockCanvas.hidden = true;
+      shown = 0;
+      releaseLock();
+    } else if (nearLock) loadSheet();
+    schedule();
+  }
+
+  new IntersectionObserver(entries => {
+    nearLock = entries[entries.length - 1].isIntersecting;
+    if (nearLock && canTrack) {
+      one(".lock-visual img").loading = "eager";
+      loadSheet();
+    } else releaseLock();
+    schedule();
+  }, { rootMargin: "1700px 0px" }).observe(lock);
+
+  function paintLock(id) {
+    planFrames(id);
+    if (shown === id && sharp) return;
+    if (!id) {
+      lockCanvas.hidden = true;
+      shown = 0;
+      sharp = true;
       return;
     }
-    decoding = true;
-    try {
-      const frames = await packet(Math.floor((id - 1) / perPacket));
-      if (!canTrack || requested !== id) return;
-      if (!frames) throw new Error("Missing frames");
-      const blob = frames[(id - 1) % perPacket];
-      const view = await decodeLock(blob);
-      try {
-        if (canTrack && Math.abs(requested - id) < 8) {
-          lockCtx.drawImage(view, 0, 0);
-          showLockFrame(id);
-        }
-      } finally {
-        view.close?.();
-      }
-    } catch {
-      // A failed transfer still leaves a meaningful still and normal page scrolling.
-      if (canTrack && requested === id) {
-        canTrack = false;
-        lock.classList.remove("has-travel");
-        lockCanvas.hidden = true;
-        one(".lock-visual img").src = "lock-closed.webp";
-      }
-    } finally {
-      decoding = false;
-      if (canTrack && requested !== shown) drawLock();
-    }
+    const view = !settling && ready.get(id);
+    if (view) {
+      lockCtx.drawImage(view, 0, 0);
+    } else if (shown !== id && sheetReady) {
+      const cell = sheet.naturalWidth / 10;
+      const x = (id - 1) % 10, y = Math.floor((id - 1) / 10);
+      lockCtx.drawImage(sheet, x * cell, y * cell, cell, cell,
+        0, 0, lockCanvas.width, lockCanvas.height);
+    } else return;
+    shown = id;
+    sharp = !!view;
+    lockCanvas.hidden = false;
   }
-  function trackLock(changes) {
-    if (!canTrack) return;
+
+  function trackLock(changes, now) {
+    if (!canTrack || !nearLock) return;
     const rect = lock.getBoundingClientRect();
-    const fraction = clamp(-rect.top / Math.max(1, rect.height - lockStage.offsetHeight));
-    const id = Math.round(fraction * views);
-    changes.push(() => {
-      if (id === requested) return;
-      requested = id;
-      prepareLock();
-      drawLock();
-    });
+    const travel = Math.max(1, rect.height - lockStage.offsetHeight);
+    const target = clamp(-rect.top / travel) * views;
+    const elapsed = now - lastTick;
+    lastTick = now;
+    // Soften wheel steps without capturing gestures or replaying skipped frames.
+    if (!Number.isFinite(progressFrame) || elapsed > 100 || Math.abs(target - progressFrame) > 28 ||
+        rect.bottom < 0 || rect.top > innerHeight) {
+      progressFrame = target;
+    } else {
+      progressFrame += (target - progressFrame) * (1 - Math.exp(-elapsed / 32));
+      if (Math.abs(target - progressFrame) < .08) progressFrame = target;
+      else schedule();
+    }
+    const id = Math.round(progressFrame);
+    changes.push(() => paintLock(id));
   }
+
+  lockCanvas.addEventListener("contextlost", () => { lockCanvas.hidden = true; });
+  lockCanvas.addEventListener("contextrestored", () => {
+    shown = 0;
+    schedule();
+  });
 
   const progress = one(".scroll-progress");
   const quick = one(".quick-whatsapp");
@@ -286,23 +375,20 @@
   function schedule() {
     if (!frame) frame = requestAnimationFrame(paint);
   }
-  function paint() {
+  function paint(now) {
     frame = 0;
     const vh = sceneHeight();
     const max = document.documentElement.scrollHeight - innerHeight;
     const changes = [];
     trackStrip(changes);
+    trackLock(changes, now);
     const showQuick = products.getBoundingClientRect().top <= innerHeight - 96;
     if (quickVisible !== showQuick) {
       quickVisible = showQuick;
       changes.push(() => quick.classList.toggle("below-intro", showQuick));
     }
     for (const node of sections) {
-      if (node === lock) {
-        trackLock(changes);
-        continue;
-      }
-      if (motion.matches) continue;
+      if (node === lock || motion.matches) continue;
       const rect = node.getBoundingClientRect();
       const travelled = clamp((vh - rect.top) / (vh + rect.height));
       const enter = clamp((vh - rect.top) / Math.min(rect.height, vh * .73));

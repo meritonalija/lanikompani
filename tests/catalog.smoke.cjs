@@ -63,6 +63,32 @@ async function checkMobileScroll(browser) {
     await phone.reload({ waitUntil: "networkidle" });
     assert.equal(await phone.evaluate(() => scrollY), 0);
     assert.equal(await phone.locator(".quick-whatsapp").isVisible(), false);
+
+    // Drop frames 46–60. The lighter sequence must keep moving in both
+    // directions without losing the sticky scroll distance or moving the page.
+    let blocked = 0;
+    await phone.route("**/lock-3.bin", route => {
+      blocked++;
+      return route.fulfill({ status: 503, body: "" });
+    });
+    await phone.goto(base + "/?lock-test", { waitUntil: "networkidle" });
+    const geometry = await phone.evaluate(() => {
+      const lock = document.querySelector(".locking");
+      return { start: lock.offsetTop, height: lock.offsetHeight,
+        travel: lock.offsetHeight - lock.querySelector(".lock-stage").offsetHeight };
+    });
+    assert(geometry.travel > 0);
+    for (const fraction of [.41, .48, .8, .43, 0]) {
+      const top = geometry.start + Math.round(fraction * geometry.travel);
+      await phone.evaluate(top => scrollTo({ top, behavior: "instant" }), top);
+      await phone.waitForFunction(({ top, first }) => {
+        const section = document.querySelector(".locking");
+        return Math.abs(scrollY - top) < 1 && section.querySelector("canvas").hidden === first
+          && Math.abs(section.querySelector(".lock-stage").getBoundingClientRect().top) < 1;
+      }, { top, first: fraction === 0 });
+      assert.equal(await phone.locator(".locking").evaluate(s => s.offsetHeight), geometry.height);
+    }
+    assert(blocked > 0 && blocked <= 2);
     console.log("PASS: phone toolbar changes keep scroll sections and gallery in place.");
   } finally {
     await phone.close();
