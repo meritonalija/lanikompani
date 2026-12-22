@@ -11,7 +11,15 @@
   const slides = all(".slide");
   const turns = all(".portfolio [data-turn]");
   const counter = one(".folio");
-  const roomForGallery = matchMedia("(min-height: 480px), (min-width: 480px) and (min-height: 300px)");
+  // Follow the same layout height as the CSS. A toolbar or keyboard resize
+  // must not insert/remove whole sections of scroll travel above the reader.
+  function sceneHeight() {
+    return parseFloat(document.documentElement.style.getPropertyValue("--scene-height")) || innerHeight;
+  }
+  function hasRoom() {
+    return sceneHeight() >= (innerWidth >= 480 ? 300 : 480);
+  }
+  let room = hasRoom();
   let selected = -1;
   let positions = [];
   let step = 0;
@@ -20,7 +28,7 @@
     const start = slides[0].offsetLeft;
     const limit = strip.scrollWidth - strip.clientWidth;
     positions = slides.map(item => Math.min(limit, item.offsetLeft - start));
-    const pin = roomForGallery.matches && !motion.matches && limit > 0;
+    const pin = room && !motion.matches && limit > 0;
     gallery.classList.toggle("tracking", pin);
     step = pin ? Math.round(Math.min(positions[1] * 1.1, stage.clientHeight * .48, 520)) : 0;
     gallery.style.setProperty("--gallery-run", step * (slides.length - 1) + "px");
@@ -157,7 +165,6 @@
   const lockStage = one(".lock-stage");
   const lockCanvas = one(".lock-visual canvas");
   const lockCtx = lockCanvas.getContext("2d", {alpha: false});
-  const lockRoom = matchMedia("(min-height:480px), (min-height:300px) and (min-width:480px)");
   const packets = new Map();
   const views = 120;
   const perPacket = 15;
@@ -188,7 +195,7 @@
     if (i > 0) packet(i - 1);
   }
   function setLockMode() {
-    canTrack = !!lockCtx && !motion.matches && lockRoom.matches;
+    canTrack = !!lockCtx && !motion.matches && room;
     lock.classList.toggle("has-travel", canTrack);
     if (!canTrack) {
       lockCanvas.hidden = true;
@@ -281,11 +288,11 @@
   }
   function paint() {
     frame = 0;
-    const vh = innerHeight;
-    const max = document.documentElement.scrollHeight - vh;
+    const vh = sceneHeight();
+    const max = document.documentElement.scrollHeight - innerHeight;
     const changes = [];
     trackStrip(changes);
-    const showQuick = products.getBoundingClientRect().top <= vh - 96;
+    const showQuick = products.getBoundingClientRect().top <= innerHeight - 96;
     if (quickVisible !== showQuick) {
       quickVisible = showQuick;
       changes.push(() => quick.classList.toggle("below-intro", showQuick));
@@ -317,15 +324,21 @@
   }, {rootMargin: "60px 0px"});
   all("[data-scene]").forEach(node => active.observe(node));
   setLockMode();
-  lockRoom.addEventListener("change", setLockMode);
   motion.addEventListener("change", setLockMode);
   measureStrip();
   const galleryResize = new ResizeObserver(measureStrip);
   galleryResize.observe(stage);
   galleryResize.observe(strip);
-  roomForGallery.addEventListener("change", measureStrip);
   addEventListener("scroll", schedule, {passive:true});
-  addEventListener("resize", schedule);
+  addEventListener("resize", () => {
+    const nextRoom = hasRoom();
+    if (nextRoom !== room) {
+      room = nextRoom;
+      setLockMode();
+      measureStrip();
+    }
+    schedule();
+  });
   new ResizeObserver(schedule).observe(document.body);
   motion.addEventListener("change", measureStrip);
   schedule();

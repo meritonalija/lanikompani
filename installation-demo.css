@@ -1,3 +1,9 @@
+/* The mobile page sets this once per screen width, before first paint. */
+:root { --scene-height: 100vh; }
+@supports (height: 100svh) {
+  :root { --scene-height: 100svh; }
+}
+
 /* Only the window moves as it assembles on scroll. */
 #header { border-bottom: 0; }
 #ballina { --nav-height: 96px; }
@@ -7,8 +13,7 @@
   overflow: clip;
 }
 #installation-demo.lk-motion {
-  height: calc(380vh - var(--nav-height));
-  height: calc(380svh - var(--nav-height));
+  height: calc(3.8 * var(--scene-height) - var(--nav-height));
 }
 .lk-cut {
   display: grid;
@@ -18,8 +23,7 @@
   align-content: center;
   position: relative;
   max-width: 1380px;
-  height: calc(100vh - var(--nav-height));
-  height: calc(100svh - var(--nav-height));
+  height: calc(var(--scene-height) - var(--nav-height));
   margin-inline: auto;
   isolation: isolate;
 }
@@ -32,7 +36,7 @@
   align-self: end;
   z-index: 1;
   font-weight: 500;
-  font-size: min(7.4vw, 14svh, 114px);
+  font-size: min(7.4vw, .14 * var(--scene-height), 114px);
   line-height: 1;
   letter-spacing: -.052em;
   color: #f8fafb;
@@ -47,7 +51,7 @@
   display: grid;
   grid-area: makers;
   align-self: start;
-  margin-top: clamp(38px,7.5svh,88px);
+  margin-top: clamp(38px,.075 * var(--scene-height),88px);
   grid-template-columns: 1fr 1.42fr 1fr;
   column-gap: 8%;
   align-items: center;
@@ -99,7 +103,7 @@
 @media (max-width: 800px) { #ballina { --nav-height: 82px; } }
 @media (max-width: 560px) { #ballina { --nav-height: 78px; } }
 @media (max-width: 970px), (max-height: 620px) {
-  .lk-makers { margin-top: clamp(28px,7svh,48px); }
+  .lk-makers { margin-top: clamp(28px,.07 * var(--scene-height),48px); }
 }
 @media (max-width: 850px) and (orientation: portrait), (max-width: 590px) and (min-height: 515px) {
   .lk-cut {
@@ -107,10 +111,10 @@
     grid-template-areas: "intro" "model" "makers";
     grid-template-rows: auto minmax(0,1fr) auto;
     text-align: center;
-    padding-block: clamp(12px,2.2svh,34px) 68px;
+    padding-block: clamp(12px,.022 * var(--scene-height),34px) 68px;
   }
   #hero-title {
-    font-size: min(14.2vw, 8.7svh, 96px);
+    font-size: min(14.2vw, .087 * var(--scene-height), 96px);
     line-height: 1.01;
   }
   .lk-model {
@@ -122,17 +126,15 @@
   .lk-model::after { bottom: 1.6%; height:9%; }
   .lk-makers {
     justify-self: center;
-    margin-top: clamp(7px,1.1svh,17px);
+    margin-top: clamp(7px,.011 * var(--scene-height),17px);
     width: min(88%, 380px);
   }
 }
-@media (max-height: 675px) and (orientation: portrait), (max-width:355px) and (min-height:515px) {
-  .lk-cut {padding-block: 6px 24px;}
-  .lk-makers {margin-top: 6px; justify-self: start; width:min(calc(100% - 58px), 346px);}
-}
+.compact-hero .lk-cut {padding-block: 6px 24px;}
+.compact-hero .lk-makers {margin-top: 6px; justify-self: start; width:min(calc(100% - 58px), 346px);}
 @media (orientation: landscape) and (max-height: 514px), (max-width: 685px) and (orientation:landscape) {
-  #hero-title {font-size:min(7.25vw,14svh);}
-  .lk-makers {margin-top:4.2svh;width:75%;}
+  #hero-title {font-size:min(7.25vw,.14 * var(--scene-height));}
+  .lk-makers {margin-top:calc(.042 * var(--scene-height));width:75%;}
 }
 @media (max-height: 350px) and (orientation: landscape) {
   .lk-makers {display:none;}

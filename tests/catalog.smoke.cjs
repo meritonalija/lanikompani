@@ -11,6 +11,49 @@ const models = [
   ["kommerling-76-md", "Kömmerling 76 MD"],
   ["kommerling-88-md", "Kömmerling 88 MD"],
 ];
+
+async function checkMobileScroll(browser) {
+  // In-app browsers can resize the layout viewport as both toolbars slide away.
+  const width = 393;
+  const phone = await browser.newPage({
+    viewport: { width, height: 673 }, isMobile: true, hasTouch: true,
+    reducedMotion: "no-preference",
+  });
+  try {
+    await phone.goto(base + "/?fbclid=test", { waitUntil: "networkidle" });
+    assert.equal(await phone.evaluate(() => scrollY), 0);
+    await phone.waitForSelector("#installation-demo.lk-motion");
+    await phone.waitForSelector("#udhezuesi.has-travel");
+    await phone.waitForSelector("#koleksioni.tracking");
+    const measure = () => phone.evaluate(async () => {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return [
+        scrollY, document.documentElement.scrollHeight,
+        ...["profilet", "sistemet", "udhezuesi", "filozofia", "koleksioni", "oferte", "kontakti"]
+          .map(id => Math.round(document.getElementById(id).getBoundingClientRect().top)),
+        document.querySelector(".filmstrip").scrollLeft,
+      ];
+    });
+    for (const section of ["sistemet", "udhezuesi", "koleksioni"]) {
+      await phone.evaluate(id => {
+        const top = scrollY + document.getElementById(id).getBoundingClientRect().top;
+        scrollTo({ top: top + 280, behavior: "instant" });
+      }, section);
+      const before = await measure();
+      for (const height of [769, 673]) {
+        await phone.setViewportSize({ width, height });
+        assert.deepEqual(await measure(), before, section + " moved on toolbar resize");
+      }
+    }
+    await phone.reload({ waitUntil: "networkidle" });
+    assert.equal(await phone.evaluate(() => scrollY), 0);
+    assert.equal(await phone.locator(".quick-whatsapp").isVisible(), false);
+    console.log("PASS: phone toolbar changes keep scroll sections and gallery in place.");
+  } finally {
+    await phone.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.LANI_BROWSER_PATH || "/usr/bin/chromium",
@@ -18,6 +61,7 @@ const models = [
     args: ["--no-sandbox"],
   });
   try {
+    await checkMobileScroll(browser);
     const page = await browser.newPage({
       reducedMotion: "reduce",
       viewport: { width: 1440, height: 1000 },

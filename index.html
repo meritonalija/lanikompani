@@ -4,20 +4,54 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script>
-      // Handle refresh before the browser restores scroll or follows a section link.
+      // A collapsed in-app toolbar can resize even 100svh in a web view.
+      // Use one height for all scroll scenes until the screen width changes.
       (() => {
-        const entry = performance.getEntriesByType("navigation")[0];
-        const reload = entry ? entry.type === "reload" : performance.navigation?.type === 1;
-        if (!reload) return;
+        const root = document.documentElement;
+        const mobile = matchMedia("(pointer: coarse), (max-width: 850px)");
+        let savedWidth = 0;
+        function sizeScenes() {
+          const width = innerWidth;
+          const height = innerHeight;
+          if (!width || !height) return;
+          if (mobile.matches && savedWidth === width) return;
+          if (mobile.matches) {
+            savedWidth = width;
+            root.style.setProperty("--scene-height", height + "px");
+          } else if (savedWidth) {
+            savedWidth = 0;
+            root.style.removeProperty("--scene-height");
+          }
+          root.classList.toggle("compact-hero",
+            (height <= 675 && width <= height) || (width <= 355 && height >= 515));
+        }
+        sizeScenes();
+        window.addEventListener("resize", sizeScenes);
+        window.addEventListener("pageshow", sizeScenes);
+      })();
+
+      // Start a fresh visit or reload at the top. Keep deep links and Back intact.
+      (() => {
+        const entry = performance.getEntriesByType?.("navigation")[0];
+        const type = entry?.type ?? ["navigate", "reload", "back_forward"][performance.navigation?.type];
+        if (type === "back_forward" || (location.hash && type !== "reload")) return;
 
         const previous = history.scrollRestoration;
         if (previous) history.scrollRestoration = "manual";
         if (location.hash) {
           history.replaceState(history.state, "", location.pathname + location.search);
         }
-        window.addEventListener("pageshow", () => {
+        // On slow connections the visitor may start scrolling before pageshow.
+        let interacted = false;
+        const onInput = () => { interacted = true; };
+        const inputs = ["touchstart", "pointerdown", "wheel", "keydown"];
+        for (const key of inputs) window.addEventListener(key, onInput, { passive: true });
+        window.addEventListener("pageshow", event => {
           requestAnimationFrame(() => {
-            if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            for (const key of inputs) window.removeEventListener(key, onInput);
+            if (!event.persisted && !interacted && !location.hash && (scrollX || scrollY)) {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            }
             if (previous) history.scrollRestoration = previous;
           });
         }, { once: true });
@@ -46,15 +80,15 @@
     <meta name="theme-color" content="#11191f" />
     <link rel="icon" href="images/logo.png" />
     <link rel="stylesheet" href="style.css?v=or2026a" />
-    <link rel="stylesheet" href="installation-demo.css?v=excellence1" />
-    <link rel="stylesheet" href="showcase.css?v=wa2026a" />
+    <link rel="stylesheet" href="installation-demo.css?v=mobile2026b" />
+    <link rel="stylesheet" href="showcase.css?v=mobile2026b" />
     <script type="module" src="installation-demo.js?v=intro82"></script>
     <script src="translations.js?v=or2026b" defer=""></script>
     <script src="profiles-data.js" defer=""></script>
     <script src="profile-view.js?v=or2026a" defer=""></script>
     <script src="catalog.js?v=or2026a" defer=""></script>
     <script src="script.js?v=or2026a" defer=""></script>
-    <script src="showcase.js?v=wa2026a" defer=""></script>
+    <script src="showcase.js?v=mobile2026b" defer=""></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Kalo te përmbajtja</a>

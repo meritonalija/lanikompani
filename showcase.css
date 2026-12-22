@@ -235,7 +235,7 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(520px, 80svh, 880px);
+  min-height: clamp(520px, .8 * var(--scene-height), 880px);
   overflow: hidden;
   overflow: clip;
   background: #1b2832;
@@ -255,7 +255,7 @@
               linear-gradient(0deg, #08111794, transparent 80%);
 }
 .facade-text {
-  margin-block: max(8vh,50px);
+  margin-block: max(.08 * var(--scene-height),50px);
   max-width: 555px;
   width: 47%;
   color: white;
@@ -274,17 +274,17 @@
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0,1fr);
-  padding-block: min(4svh,36px);
+  padding-block: min(.04 * var(--scene-height),36px);
 }
 .locking.has-travel .lock-stage {
   position: sticky;
   top: 0;
-  min-height: 100svh;
+  min-height: var(--scene-height);
 }
 .locking.has-travel::after {
   content: "";
   display: block;
-  height: clamp(760px,165svh,1720px);
+  height: clamp(760px,1.65 * var(--scene-height),1720px);
 }
 .lock-layout {
   display: grid;
@@ -308,7 +308,7 @@
   grid-area: visual;
   position: relative;
   place-self: center;
-  width: min(109%, 92svh, 890px);
+  width: min(109%, .92 * var(--scene-height), 890px);
   aspect-ratio: 1;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, black 11%, black 94%, transparent);
@@ -324,27 +324,27 @@
 }
 .lock-visual:has(canvas:not([hidden])) img {opacity: 0;}
 @media (max-width:479px), (max-aspect-ratio: 9/10) {
-  .lock-stage {padding-block: min(5svh,52px) 2svh;}
+  .lock-stage {padding-block: min(.05 * var(--scene-height),52px) calc(.02 * var(--scene-height));}
   .lock-layout {
     width: 100%;
     grid-template-areas: "title" "visual";
     grid-template-columns: minmax(0,1fr);
-    row-gap: clamp(10px,2.4svh,32px);
+    row-gap: clamp(10px,.024 * var(--scene-height),32px);
   }
   .lock-title {
-    width: min(var(--page), 58svh);
+    width: min(var(--page), .58 * var(--scene-height));
     margin-inline: auto;
   }
-  .locking .lock-title .display {font-size: clamp(29px,min(11.6vw,7.2svh),74px);}
-  .locking .lock-title .tagline {margin-bottom: min(1.7svh,16px);}
+  .locking .lock-title .display {font-size: clamp(29px,min(11.6vw,.072 * var(--scene-height)),74px);}
+  .locking .lock-title .tagline {margin-bottom: min(.017 * var(--scene-height),16px);}
   .lock-note {
     max-width: min(100%,38ch);
     font-size: clamp(15px,4.1vw,19px);
-    margin-top: min(2.2svh,22px);
+    margin-top: min(.022 * var(--scene-height),22px);
     line-height: 1.46;
   }
   .lock-visual {
-    width: min(100%,55svh);
+    width: min(100%,.55 * var(--scene-height));
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -356,11 +356,11 @@
   }
 }
 @media (max-height:559px) and (max-width:479px) {
-  .lock-visual {width: min(100%,47svh);}
+  .lock-visual {width: min(100%,.47 * var(--scene-height));}
 }
 @media (min-width:480px) and (max-width:760px) and (min-aspect-ratio: 901/1000),
        (max-height:479px) and (min-width:480px) {
-  .locking .lock-title .display {font-size:clamp(23px,min(5.3vw,9.5svh),42px);}
+  .locking .lock-title .display {font-size:clamp(23px,min(5.3vw,.095 * var(--scene-height)),42px);}
   .locking .lock-title .tagline {margin-bottom: 6px;}
   .lock-note {margin-top: 12px; font-size: clamp(13px,2.1vw,16px); line-height: 1.4;}
 }
@@ -482,17 +482,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
-  min-height: 100svh;
-  padding-bottom: min(8svh, var(--space));
+  min-height: var(--scene-height);
+  padding-bottom: min(.08 * var(--scene-height), var(--space));
 }
 .portfolio.tracking .spread-head {
-  padding-top: min(8svh, var(--space));
-  margin-bottom: clamp(20px, min(4vw, 5svh), 56px);
+  padding-top: min(.08 * var(--scene-height), var(--space));
+  margin-bottom: clamp(20px, min(4vw, .05 * var(--scene-height)), 56px);
 }
 .tracking .filmstrip {scroll-snap-type: none;}
 .tracking .slide-picture {
   width: 100%;
-  max-height: min(57svh, 100svh - 244px);
+  max-height: min(.57 * var(--scene-height), var(--scene-height) - 244px);
 }
 .slide {
   flex: 0 0 64%;
@@ -724,7 +724,7 @@ html:has(#galleryDialog[open]) { overflow:hidden; }
   #profileCards .profile-cutaway-button {aspect-ratio:1.45;}
   #profileCards .profile-technical > summary, #profileCards .profile-quote {font-size:14px;}
   .zoom-mark {width:38px;height:38px;}
-  .facade-view {min-height: clamp(510px,78svh,770px);}
+  .facade-view {min-height: clamp(510px,.78 * var(--scene-height),770px);}
   #facadeImage {object-position: 49% 37%;}
   .facade-view::after {background:linear-gradient(0deg,#08141cef 2%,#08141c99 52%,#08141c10 94%);}
   .facade-text {width:100%;margin-block:140px 52px;}
@@ -786,11 +786,11 @@ html:has(#galleryDialog[open]) { overflow:hidden; }
   .portfolio .display {font-size:34px;}
 }
 @media (min-width:480px) and (max-height:540px) {
-  .tracking .gallery-stage {padding-bottom:4svh;}
-  .portfolio.tracking .spread-head {padding-top:3svh; margin-bottom:3svh;}
-  .portfolio.tracking .display {max-width:none; font-size:clamp(26px,min(6.2vw,10svh),42px);}
+  .tracking .gallery-stage {padding-bottom:calc(.04 * var(--scene-height));}
+  .portfolio.tracking .spread-head {padding-top:calc(.03 * var(--scene-height)); margin-bottom:calc(.03 * var(--scene-height));}
+  .portfolio.tracking .display {max-width:none; font-size:clamp(26px,min(6.2vw,.1 * var(--scene-height)),42px);}
   .tracking .slide {flex-basis:64%;}
-  .tracking .slide-picture {aspect-ratio:1.66; max-height:min(62svh, 100svh - 120px);}
+  .tracking .slide-picture {aspect-ratio:1.66; max-height:min(.62 * var(--scene-height), var(--scene-height) - 120px);}
   .tracking .slide-title {margin-top:9px; font-size:17px;}
 }
 
@@ -802,6 +802,6 @@ html:lang(de) .facade-text .display {font-size:clamp(42px,4.85vw,76px);}
 html:lang(de) .locking .lock-title .display {font-size:min(4.45vw,74px);}
 @media(max-width:760px) {
   html:lang(de) .facade-text .display {font-size:clamp(33px,9.5vw,60px);}
-  html:lang(de) .locking .lock-title .display {font-size:clamp(26px,min(9vw,6.5svh),58px);}
+  html:lang(de) .locking .lock-title .display {font-size:clamp(26px,min(9vw,.065 * var(--scene-height)),58px);}
   html:lang(mk) .portfolio .display {font-size:min(9.3vw,56px);}
 }
