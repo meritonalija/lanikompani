@@ -169,20 +169,12 @@
   const lockStage = one(".lock-stage");
   const lockCanvas = one(".lock-visual canvas");
   const lockCtx = lockCanvas.getContext("2d", {alpha: false});
-  const lockNotes = all(".lock-captions p");
-  const lockCounter = one(".lock-scale span");
   const lockRoom = matchMedia("(min-height:480px), (min-height:300px) and (min-width:480px)");
   const packets = new Map();
   const views = 120;
   const perPacket = 15;
   let requested = 0, shown = 0, decoding = false;
-  let canTrack = false, nearLock = false, lastNote = -1;
-  function labelLock(phase) {
-    if (lastNote === phase) return;
-    lastNote = phase;
-    lockCounter.textContent = "0" + (phase + 1);
-    lockNotes.forEach((p,i) => p.classList.toggle("current", i === phase));
-  }
+  let canTrack = false, nearLock = false;
   function packet(index) {
     if (!packets.has(index)) {
       const task = fetch("lock-" + index + ".bin").then(async response => {
@@ -215,8 +207,6 @@
       requested = shown = 0;
       packets.clear();
     }
-    if (canTrack) showLockFrame(shown);
-    else labelLock(2);
     prepareLock();
     schedule();
   }
@@ -242,7 +232,6 @@
   function showLockFrame(id) {
     shown = id;
     lockCanvas.hidden = id === 0;
-    labelLock(id < views * .4 ? 0 : id < views * .76 ? 1 : 2);
   }
   async function drawLock() {
     if (decoding || !canTrack || shown === requested) return;
@@ -273,7 +262,6 @@
         lock.classList.remove("has-travel");
         lockCanvas.hidden = true;
         one(".lock-visual img").src = "lock-closed.webp";
-        labelLock(2);
       }
     } finally {
       decoding = false;
@@ -288,7 +276,6 @@
     changes.push(() => {
       if (id === requested) return;
       requested = id;
-      lock.style.setProperty("--travel", fraction.toFixed(4));
       prepareLock();
       drawLock();
     });
@@ -329,6 +316,7 @@
         node.style.setProperty("--arrive", (1 - enter).toFixed(4));
       });
     }
+    progress.style.visibility = sections.has(lock) ? "hidden" : "";
     progress.style.transform = "scaleX(" + (max > 0 ? clamp(scrollY / max) : 0) + ")";
     changes.forEach(update => update());
   }

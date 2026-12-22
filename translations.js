@@ -1,9 +1,6 @@
 const english = {
   lock_nav: "Hardware",
-  lock_heading: "Security <em>hardware</em>",
-  lock_align: "As the window closes, the mushroom cam lines up with the striker plate on the frame.",
-  lock_slide: "Turning the handle down slides the cam into the slot in the plate.",
-  lock_catch: "The wide head catches under the metal lip, making the window harder to force open.",
+  lock_heading: "Resistance to <em>forced entry</em>",
   systems_title: "PVC <em>profiles</em>",
   facade_lead: "An aluminium frame supports the glass panels. We specify the glazing, fixings and installation details for each building.",
   workshop_name: "Lani Kompani · Orizare",
