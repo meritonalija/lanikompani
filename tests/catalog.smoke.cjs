@@ -20,6 +20,21 @@ async function checkMobileScroll(browser) {
     reducedMotion: "no-preference",
   });
   try {
+    // A shared home page should open on the hero even if the copied URL
+    // included the generic quote form. A customer's next click still works.
+    await phone.goto(base + "/?fbclid=post&utm_source=facebook#oferte", { waitUntil: "networkidle" });
+    assert.equal(phone.url(), new URL("/?fbclid=post&utm_source=facebook", base).href);
+    assert.equal(await phone.evaluate(() => scrollY), 0);
+    assert.equal(await phone.locator(".quick-whatsapp").isVisible(), false);
+    await phone.locator("#facadeQuote").click();
+    await phone.waitForURL(/#oferte$/);
+    assert.equal(await phone.locator("#userService").inputValue(), "Fasada");
+
+    await phone.goto(base + "/?profile=kommerling-88-md&fbclid=post#oferte", { waitUntil: "networkidle" });
+    assert.equal(new URL(phone.url()).hash, "#oferte");
+    assert.equal(await phone.locator("#userService").inputValue(), "Kömmerling 88 MD");
+    await phone.waitForFunction(() => Math.abs(document.getElementById("oferte").getBoundingClientRect().top) < 10);
+
     await phone.goto(base + "/?fbclid=test", { waitUntil: "networkidle" });
     assert.equal(await phone.evaluate(() => scrollY), 0);
     await phone.waitForSelector("#installation-demo.lk-motion");

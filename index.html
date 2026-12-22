@@ -34,7 +34,16 @@
       (() => {
         const entry = performance.getEntriesByType?.("navigation")[0];
         const type = entry?.type ?? ["navigate", "reload", "back_forward"][performance.navigation?.type];
-        if (type === "back_forward" || (location.hash && type !== "reload")) return;
+        if (type === "back_forward") return;
+
+        // A Facebook share can retain the last quote anchor. Remove it before
+        // the browser sees the form, but keep links from the product catalogue.
+        const query = new URLSearchParams(location.search);
+        const fromFacebook = query.has("fbclid") ||
+          /^https?:\/\/(?:[\w-]+\.)*facebook\.com\//i.test(document.referrer) ||
+          /\b(?:FBAN|FBAV|FB_IAB|FBIOS|FB4A)\b/i.test(navigator.userAgent);
+        const sharedQuote = fromFacebook && location.hash === "#oferte" && !query.get("profile");
+        if (location.hash && type !== "reload" && !sharedQuote) return;
 
         const previous = history.scrollRestoration;
         if (previous) history.scrollRestoration = "manual";
@@ -44,14 +53,20 @@
         // On slow connections the visitor may start scrolling before pageshow.
         let interacted = false;
         const onInput = () => { interacted = true; };
-        const inputs = ["touchstart", "pointerdown", "wheel", "keydown"];
+        const inputs = ["touchstart", "pointerdown", "wheel", "keydown", "click"];
         for (const key of inputs) window.addEventListener(key, onInput, { passive: true });
+        function startAtTop() {
+          if (!interacted && !location.hash && (scrollX || scrollY)) {
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          }
+        }
+        // Catch a web view restoring its scroll position while assets load.
+        if (fromFacebook) window.addEventListener("scroll", startAtTop, { passive: true });
         window.addEventListener("pageshow", event => {
           requestAnimationFrame(() => {
             for (const key of inputs) window.removeEventListener(key, onInput);
-            if (!event.persisted && !interacted && !location.hash && (scrollX || scrollY)) {
-              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-            }
+            window.removeEventListener("scroll", startAtTop);
+            if (!event.persisted) startAtTop();
             if (previous) history.scrollRestoration = previous;
           });
         }, { once: true });
