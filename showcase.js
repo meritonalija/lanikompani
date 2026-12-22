@@ -163,23 +163,137 @@
   });
   all("[data-enter]").forEach(node => entrance.observe(node));
 
-  // Read geometry first, then update just the artwork in view.
-  const guide = one(".manual");
-  const notes = all(".guide-note");
-  const picture = one(".drawing");
-  // A turn-and-tilt sash must seat in the frame before changing axes.
-  let seatTimer;
-  function showStage(index) {
-    const before = Number(guide.dataset.step);
-    clearTimeout(seatTimer);
-    const changeAxis = (before === 3 && index === 4) || (before === 4 && index === 3);
-    guide.classList.toggle("returning", changeAxis && !motion.matches);
-    if (changeAxis && !motion.matches) {
-      seatTimer = setTimeout(() => guide.classList.remove("returning"), 320);
-    }
-    guide.dataset.step = String(index);
-    notes.forEach((note, i) => note.classList.toggle("is-current", index === i));
+  // Each packet holds 15 consecutive WebPs and a table of byte offsets.
+  // Only the requested view is decoded. Fast swipes skip unneeded frames.
+  const lock = one(".locking");
+  const lockStage = one(".lock-stage");
+  const lockCanvas = one(".lock-visual canvas");
+  const lockCtx = lockCanvas.getContext("2d", {alpha: false});
+  const lockNotes = all(".lock-captions p");
+  const lockCounter = one(".lock-scale span");
+  const lockRoom = matchMedia("(min-height:480px), (min-height:300px) and (min-width:480px)");
+  const packets = new Map();
+  const views = 120;
+  const perPacket = 15;
+  let requested = 0, shown = 0, decoding = false;
+  let canTrack = false, nearLock = false, lastNote = -1;
+  function labelLock(phase) {
+    if (lastNote === phase) return;
+    lastNote = phase;
+    lockCounter.textContent = "0" + (phase + 1);
+    lockNotes.forEach((p,i) => p.classList.toggle("current", i === phase));
   }
+  function packet(index) {
+    if (!packets.has(index)) {
+      const task = fetch("lock-" + index + ".bin").then(async response => {
+        if (!response.ok) throw new Error(response.statusText);
+        const bytes = await response.arrayBuffer();
+        const offsets = new Uint32Array(bytes, 0, perPacket + 1);
+        if (offsets[perPacket] !== bytes.byteLength) throw new Error("Incomplete frames");
+        const data = new Blob([bytes]);
+        return Array.from(offsets.slice(0,-1), (start,i) => data.slice(start, offsets[i+1], "image/webp"));
+      }).catch(() => {
+        packets.delete(index);
+        return null;
+      });
+      packets.set(index, task);
+    }
+    return packets.get(index);
+  }
+  function prepareLock() {
+    if (!nearLock || !canTrack) return;
+    const i = Math.max(0, Math.floor((requested - 1) / perPacket));
+    packet(i);
+    if (i < views / perPacket - 1) packet(i + 1);
+    if (i > 0) packet(i - 1);
+  }
+  function setLockMode() {
+    canTrack = !!lockCtx && !motion.matches && lockRoom.matches;
+    lock.classList.toggle("has-travel", canTrack);
+    if (!canTrack) {
+      lockCanvas.hidden = true;
+      requested = shown = 0;
+      packets.clear();
+    }
+    if (canTrack) showLockFrame(shown);
+    else labelLock(2);
+    prepareLock();
+    schedule();
+  }
+  new IntersectionObserver(([entry]) => {
+    nearLock = entry.isIntersecting;
+    prepareLock();
+  }, {rootMargin: "1000px 0px"}).observe(lock);
+  async function decodeLock(blob) {
+    if (window.createImageBitmap) {
+      try { return await createImageBitmap(blob); }
+      catch { /* Use the browser's image decoder on older WebKit versions. */ }
+    }
+    const url = URL.createObjectURL(blob);
+    try {
+      const view = new Image();
+      view.src = url;
+      await view.decode();
+      return view;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  function showLockFrame(id) {
+    shown = id;
+    lockCanvas.hidden = id === 0;
+    labelLock(id < views * .4 ? 0 : id < views * .76 ? 1 : 2);
+  }
+  async function drawLock() {
+    if (decoding || !canTrack || shown === requested) return;
+    const id = requested;
+    if (id === 0) {
+      showLockFrame(0);
+      return;
+    }
+    decoding = true;
+    try {
+      const frames = await packet(Math.floor((id - 1) / perPacket));
+      if (!canTrack || requested !== id) return;
+      if (!frames) throw new Error("Missing frames");
+      const blob = frames[(id - 1) % perPacket];
+      const view = await decodeLock(blob);
+      try {
+        if (canTrack && Math.abs(requested - id) < 8) {
+          lockCtx.drawImage(view, 0, 0);
+          showLockFrame(id);
+        }
+      } finally {
+        view.close?.();
+      }
+    } catch {
+      // A failed transfer still leaves a meaningful still and normal page scrolling.
+      if (canTrack && requested === id) {
+        canTrack = false;
+        lock.classList.remove("has-travel");
+        lockCanvas.hidden = true;
+        one(".lock-visual img").src = "lock-closed.webp";
+        labelLock(2);
+      }
+    } finally {
+      decoding = false;
+      if (canTrack && requested !== shown) drawLock();
+    }
+  }
+  function trackLock(changes) {
+    if (!canTrack) return;
+    const rect = lock.getBoundingClientRect();
+    const fraction = clamp(-rect.top / Math.max(1, rect.height - lockStage.offsetHeight));
+    const id = Math.round(fraction * views);
+    changes.push(() => {
+      if (id === requested) return;
+      requested = id;
+      lock.style.setProperty("--travel", fraction.toFixed(4));
+      prepareLock();
+      drawLock();
+    });
+  }
+
   const progress = one(".scroll-progress");
   const quick = one(".quick-whatsapp");
   // Below the introduction, keep the fixed link clear of controls and text.
@@ -202,16 +316,8 @@
       changes.push(() => quick.classList.toggle("below-intro", compact));
     }
     for (const node of sections) {
-      if (node === guide) {
-        const drawing = picture.getBoundingClientRect();
-        const marker = Math.min(vh * .84, Math.max(vh * .5, drawing.bottom + vh * .15));
-        const stacked = innerWidth <= 760;
-        const anchor = stacked ? marker : Math.min(vh * .42, 400);
-        const boxes = notes.map(item => item.getBoundingClientRect());
-        const index = boxes.reduce((last, rect, i) => rect.top <= anchor ? i : last, 0);
-        if (guide.dataset.step !== String(index)) {
-          changes.push(() => showStage(index));
-        }
+      if (node === lock) {
+        trackLock(changes);
         continue;
       }
       if (motion.matches) continue;
@@ -234,6 +340,9 @@
     schedule();
   }, {rootMargin: "60px 0px"});
   all("[data-scene]").forEach(node => active.observe(node));
+  setLockMode();
+  lockRoom.addEventListener("change", setLockMode);
+  motion.addEventListener("change", setLockMode);
   measureStrip();
   const galleryResize = new ResizeObserver(measureStrip);
   galleryResize.observe(stage);

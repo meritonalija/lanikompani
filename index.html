@@ -13,14 +13,14 @@
     <link rel="icon" href="images/logo.png" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="installation-demo.css?v=excellence1" />
-    <link rel="stylesheet" href="showcase.css?v=3" />
+    <link rel="stylesheet" href="showcase.css?v=4" />
     <script type="module" src="installation-demo.js?v=intro82"></script>
-    <script src="translations.js?v=architecture1" defer=""></script>
+    <script src="translations.js?v=lock1" defer=""></script>
     <script src="profiles-data.js" defer=""></script>
     <script src="profile-view.js" defer=""></script>
     <script src="catalog.js?v=architecture1" defer=""></script>
     <script src="script.js?v=architecture1" defer=""></script>
-    <script src="showcase.js?v=3" defer=""></script>
+    <script src="showcase.js?v=4" defer=""></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Kalo te përmbajtja</a>
@@ -33,7 +33,7 @@
       >
       <nav id="navigation" aria-label="Navigimi kryesor">
         <a href="#profilet" data-i18n="nav_products">Produktet</a
-        ><a href="#udhezuesi" data-i18n="guide_nav">Udhëzuesi</a
+        ><a href="#udhezuesi" data-i18n="lock_nav">Mekanizmi</a
         ><a href="#filozofia" data-i18n="nav_about">Për ne</a
         ><a href="#koleksioni" data-i18n="collection">Galeria</a
         ><a href="#kontakti" data-i18n="nav_contact">Kontakti</a>
@@ -104,203 +104,31 @@
         </div>
       </section>
 
-      <section id="udhezuesi" class="lk-section handbook" aria-labelledby="guideHeading">
-        <div class="measure">
-          <h2 class="display" id="guideHeading" data-enter data-i18n="choose_window" data-i18n-html="true">Si ta zgjidhni <em>dritaren?</em></h2>
-          <div class="manual" data-scene="guide" data-step="0">
-            <div class="drawing" aria-hidden="true">
-              <div class="elevation">
-                <svg viewBox="0 0 620 452" fill="none" stroke="currentColor" stroke-width="1.3">
-                  <defs>
-                    <pattern id="drawingHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-                      <path d="M0 0V5" stroke="currentColor" opacity=".6" stroke-width="1.5"/>
-                    </pattern>
-                    <linearGradient id="drawingPane" x1="0" x2=".95" y1="0" y2="1">
-                      <stop stop-color="#99d7ed" stop-opacity=".39"/>
-                      <stop offset=".51" stop-color="#99d7ed" stop-opacity=".1"/>
-                      <stop offset="1" stop-color="#99d7ed" stop-opacity=".24"/>
-                    </linearGradient>
-                  </defs>
-                  <g stroke-width=".82" opacity=".55" stroke-dasharray="16 5 2 5">
-                    <path d="M44 52H576M44 390H576M80 14V430M540 14V430M310 15V430"/>
-                  </g>
-                  <g class="dimension-lines" stroke="#c8f2ff">
-                    <path d="M80 37V14M540 37V14M73 25H547M75 30l10-10m450 10 10-10M555 52h23m-23 338h23M568 45V397m-6-339 12-12m-12 350 12-12"/>
-                    <path d="M100 379v49m202-49v49m16-49v49m202-49v49M92 418H528m-433 5 10-10m192 10 10-10m6 10 10-10m192 10 10-10"/>
-                  </g>
-                  <g class="outer-frame">
-                    <path fill="url(#drawingHatch)" fill-rule="evenodd" d="M80 52H540V390H80ZM100 72V370H302V72ZM318 72V370H520V72Z"/>
-                    <path d="M80 52H540V390H80Z M86 58H534V384H86Z M95 67H525V375H95Z"/>
-                    <path d="M100 72H302V370H100Z M318 72H520V370H318ZM306 67V375M314 67V375"/>
-                    <path d="M80 52l28 28m-28 310 28-28m432-310-28 28m28 310-28-28M292 80l14-13m-14 295 14 13"/>
-                  </g>
-                  <path d="M104 76H298V366H104Z M109 81H293V361H109Z"/>
-                  <g stroke="none" fill="url(#drawingPane)" class="pane">
-                    <path d="M109 81H293V361H109Z"/>
-                    <path opacity=".56" d="M109 220 220 81h44L109 275Zm0 74L280 81h10L109 307Z"/>
-                  </g>
-                  <path d="M181 226l30-30m-22 41 35-35m-20 39 13-13" class="glass-mark"/>
-                  <path d="M54 390H565V398H54ZM75 398v5h471v-5" stroke-width="1.2"/>
-                  <g class="hinges" fill="#1c3947">
-                    <rect x="520" y="94" width="9" height="33" rx="2"/>
-                    <rect x="520" y="315" width="9" height="33" rx="2"/>
-                    <path d="M520 104h9m-9 13h9m-9 208h9m-9 13h9"/>
-                  </g>
-                </svg>
-                <div class="casement">
-                  <svg viewBox="0 0 212 304" fill="none" stroke="currentColor" stroke-width="1.25">
-                    <path d="M1 1H211V303H1Z" fill="#182a34"/>
-                    <path d="M6 6H206V298H6Z M20 20H192V284H20Z M26 26H186V278H26Z M1 1l25 25m185-25-25 25m25 277-25-25M1 303l25-25"/>
-                    <g class="pane" stroke="none" fill="url(#drawingPane)">
-                      <path d="M26 26H186V278H26Z"/>
-                      <path opacity=".56" d="M26 145 122 26h41L26 197Zm0 70L177 26h9v3L26 229Z"/>
-                    </g>
-                    <path d="M85 162l30-30m-22 41 35-35m-20 39 13-13" class="glass-mark"/>
-                    <path d="M186 26 26 152 186 278" stroke-dasharray="6 5" opacity=".5"/>
-                    <g class="latch" fill="#203b47">
-                      <rect x="7" y="137" width="12" height="30" rx="3"/>
-                      <path class="lever" fill="#c7ebf8" d="M9.5 151a3.5 3.5 0 0 1 7 0v32a3.5 3.5 0 0 1-7 0Z"/>
-                    </g>
-                  </svg>
-                </div>
-              </div>
-              <div class="glazing-study study">
-                <div class="glazing-block">
-                  <span class="sheet"></span>
-                  <span class="glass-spacer"></span>
-                  <span class="sheet"></span>
-                  <span class="glass-spacer"></span>
-                  <span class="sheet"></span>
-                </div>
-              </div>
-              <div class="hardware-study study">
-                <div class="hardware-art">
-                  <div class="mechanism">
-                    <div class="reveal-frame">
-                      <b class="keep top"></b><b class="keep middle"></b><b class="keep low"></b>
-                      <b class="joint"></b><b class="joint"></b>
-                    </div>
-                    <i class="stay"></i>
-                    <div class="moving-part">
-                      <div class="fitting-edge">
-                        <b class="roller top"></b><b class="roller middle"></b><b class="roller low"></b>
-                      </div>
-                      <div class="upper-edge"></div>
-                      <div class="window-face">
-                        <div class="gasket-pane"></div>
-                        <i class="lock-point" style="left:5%;top:15%"></i><i class="lock-point" style="left:5%;top:84%"></i><i class="lock-point" style="left:50%;top:5%"></i><i class="lock-point" style="left:50%;top:95%"></i><i class="lock-point" style="left:95%;top:50%"></i>
-                        <div class="lever-base"><i></i></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="grip-closeup">
-                    <svg viewBox="0 0 220 300" fill="none">
-                      <defs>
-                        <linearGradient id="metalBevel" x2="1" y2=".16">
-                          <stop stop-color="#7c8a91"/><stop offset=".1" stop-color="#f3f7f9"/>
-                          <stop offset=".42" stop-color="#b2bcc0"/><stop offset=".87" stop-color="#e5eaec"/>
-                          <stop offset="1" stop-color="#5f6d75"/>
-                        </linearGradient>
-                        <linearGradient id="metalFace" x2=".8" y2="1">
-                          <stop stop-color="#fcfdfd"/><stop offset=".48" stop-color="#c7d0d5"/><stop offset="1" stop-color="#95a1a8"/>
-                        </linearGradient>
-                        <linearGradient id="brushedSteel" x2="0" y2="1">
-                          <stop stop-color="#424c55"/><stop offset=".3" stop-color="#9daab0"/><stop offset=".56" stop-color="#f6fafb"/>
-                          <stop offset=".7" stop-color="#d6e0e4"/><stop offset="1" stop-color="#66727a"/>
-                        </linearGradient>
-                        <linearGradient id="handleSteel">
-                          <stop stop-color="#545f67"/><stop offset=".07" stop-color="#c3cdd3"/>
-                          <stop offset=".14" stop-color="#fcfdff"/><stop offset=".27" stop-color="#f9fafb"/>
-                          <stop offset=".67" stop-color="#c2cbd1"/><stop offset=".9" stop-color="#929ea6"/>
-                          <stop offset="1" stop-color="#636e76"/>
-                        </linearGradient>
-                        <radialGradient id="handlePin" cx=".32" cy=".23" r=".8">
-                          <stop stop-color="#fefefe"/><stop offset="1" stop-color="#9ba7b0"/>
-                        </radialGradient>
-                      </defs>
-                      <g class="dial">
-                        <path d="M70 24a126 126 0 0 1 0 252" stroke="#668692" stroke-width="1.25" stroke-dasharray="1.8 5.2"/>
-                        <path d="M154 65l9-9m-9 178 9 9" stroke="#87b2c4" stroke-width="1.7"/>
-                        <circle cx="70" cy="276" r="5"/>
-                        <circle cx="196" cy="150" r="5"/>
-                        <circle cx="70" cy="24" r="5"/>
-                      </g>
-                      <rect x="47" y="92" width="57" height="121" rx="20" fill="#0c151b"/>
-                      <rect x="44" y="88" width="56" height="123" rx="20" fill="url(#metalBevel)"/>
-                      <rect x="44" y="88" width="52" height="120" rx="18" fill="url(#metalFace)" stroke="#f5f8f9" stroke-width="1.4"/>
-                      <rect x="47" y="91" width="46" height="114" rx="15" stroke="#83929e" opacity=".48"/>
-                      <circle cx="70" cy="150" r="22" fill="url(#brushedSteel)"/>
-                      <circle cx="70" cy="150" r="18" fill="#28323c"/>
-                      <g class="main-grip">
-                        <path d="M52 150a18 18 0 0 1 36 0c0 21-6 28-6 42l1 58c0 11-4 14-13 14s-14-4-14-13l2-60c0-15-6-26-6-41Z" fill="#0a1219" opacity=".46" transform="translate(5 4)"/>
-                        <path d="M52 150a18 18 0 0 1 36 0c0 21-6 28-6 42l1 58c0 11-4 14-13 14s-14-4-14-13l2-60c0-15-6-26-6-41Z" fill="url(#handleSteel)" stroke="#adb7be" stroke-width=".75"/>
-                        <path d="M57 149c0 14 5 30 5 41l-2 59q0 9 8 10" stroke="white" stroke-width="1.7" opacity=".74"/>
-                        <circle cx="70" cy="150" r="11" fill="#546169" stroke="#f0f6fa"/>
-                        <circle cx="70" cy="150" r="9" fill="url(#handlePin)"/>
-                        <path d="M69 146h2v8h-2z" fill="#515c63"/>
-                      </g>
-                    </svg>
-                    <div class="turn-value"><span>0°</span><span>90°</span><span>180°</span></div>
-                  </div>
-                </div>
-              </div>
+      <section id="udhezuesi" class="lk-section locking" data-scene="lock" aria-labelledby="lockHeading">
+        <div class="lock-stage">
+          <div class="measure lock-layout">
+            <div class="lock-title">
+              <span class="tagline">SIEGENIA</span>
+              <h2 class="display" id="lockHeading" data-i18n="lock_heading" data-i18n-html="true">Mekanizmi <em>i sigurisë</em></h2>
             </div>
-            <div class="guide-notes">
-              <article class="guide-note is-current">
-                <span>01</span>
-                <div>
-                  <h3 data-i18n="guide_frame">Profili dhe hermetizimi</h3>
-                  <p data-i18n="frame_note">Profili mban xhamin dhe mekanizmin. Shikoni thellësinë, përforcimin dhe guarnicionet që mbyllin hapësirën mes kornizës dhe krahut.</p>
-                </div>
-              </article>
-              <article class="guide-note">
-                <span>02</span>
-                <div>
-                  <h3 data-i18n="glass_parts">Tri shtresa xhami</h3>
-                  <p data-i18n="glass_explained">Mes tri fletëve ka dy hapësira izoluese. Distancierët i mbajnë fletët në largësinë e duhur. Veshjen e xhamit e zgjedhim sipas diellit që merr dhoma.</p>
-                </div>
-              </article>
-              <article class="guide-note">
-                <span>03</span>
-                <div>
-                  <h3 data-i18n="hardware_down">Mbyllja në disa pika</h3>
-                  <p data-i18n="hardware_down_note">Kur doreza kthehet poshtë, kunjat metalike kapen te pllakat e kornizës. Krahu ngjeshet mbi guarnicionet në disa pika përgjatë perimetrit.</p>
-                </div>
-              </article>
-              <article class="guide-note">
-                <span>04</span>
-                <div>
-                  <h3 data-i18n="hardware_across">Hapja anash</h3>
-                  <p data-i18n="hardware_across_note">Me dorezën në pozicion horizontal, mekanizmi i liron pikat e mbylljes. Krahu hapet nga brenda dhe mbështetet te menteshat anësore.</p>
-                </div>
-              </article>
-              <article class="guide-note">
-                <span>05</span>
-                <div>
-                  <h3 data-i18n="hardware_up">Ajrosja me kip</h3>
-                  <p data-i18n="hardware_up_note">Te sistemi me hapje anash dhe kip, mbylleni krahun para se ta ktheni dorezën lart. Pjesa e sipërme anohet nga brenda për ajrosje, ndërsa pjesa e poshtme qëndron e fiksuar.</p>
-                </div>
-              </article>
-              <article class="guide-note">
-                <span>06</span>
-                <div>
-                  <h3 data-i18n="guide_install">Matja dhe montimi</h3>
-                  <p data-i18n="fitting_note">Matjet i bëjmë në objekt. Gjatë montimit kontrollojmë nivelin, fiksimin në mur dhe izolimin përreth kornizës.</p>
-                </div>
-              </article>
+            <div class="lock-visual">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="lock-closed.webp">
+                <img src="lock-cover.webp" width="864" height="864" loading="lazy" decoding="async"
+                  alt="Kunji me kokë të gjerë dhe pllaka e sigurisë SIEGENIA"
+                  data-alt-en="The SIEGENIA mushroom cam and its security striker plate">
+              </picture>
+              <canvas width="864" height="864" aria-hidden="true" hidden></canvas>
+            </div>
+            <div class="lock-detail">
+              <div class="lock-scale" aria-hidden="true"><span>01</span><i></i>03</div>
+              <div class="lock-captions">
+                <p data-i18n="lock_align">Kur mbyllni dritaren, kunji afrohet te pllaka e sigurisë në kornizë.</p>
+                <p data-i18n="lock_slide">Kur e ktheni dorezën poshtë, kunji rrëshqet në kanalin e pllakës.</p>
+                <p class="current" data-i18n="lock_catch">Koka e gjerë e kunjit kapet nën dhëmbin metalik dhe e vështirëson hapjen me forcë.</p>
+              </div>
             </div>
           </div>
-          <details class="heat-index disclosure">
-            <summary><span data-i18n="heat_title">Çfarë tregojnë vlerat Uf, Ug dhe Uw?</span><i aria-hidden="true"></i></summary>
-            <div class="heat-explanation">
-              <dl>
-                <div><dt>Uf</dt><dd data-i18n="heat_frame">Kalimin e nxehtësisë përmes kornizës.</dd></div>
-                <div><dt>Ug</dt><dd data-i18n="heat_glass">Kalimin e nxehtësisë përmes xhamit.</dd></div>
-                <div><dt>Uw</dt><dd data-i18n="heat_whole">Kalimin e nxehtësisë përmes dritares së plotë, përfshirë skajet e xhamit.</dd></div>
-              </dl>
-              <p data-i18n="heat_note">Sa më e ulët të jetë vlera, aq më pak nxehtësi kalon. Për të krahasuar dy dritare, shikoni Uw për të njëjtat përmasa dhe konfigurim.</p>
-            </div>
-          </details>
         </div>
       </section>
 
