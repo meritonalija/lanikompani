@@ -1,6 +1,8 @@
 const english = {
   lock_nav: "Hardware",
+  lock_origin: "Founded in Germany in 1914",
   lock_heading: "Resistance to <em>forced entry</em>",
+  lock_note: "The cam adjusts its own height for a smooth, precise fit as the window closes.",
   systems_title: "PVC <em>profiles</em>",
   facade_lead: "An aluminium frame supports the glass panels. We specify the glazing, fixings and installation details for each building.",
   workshop_name: "Lani Kompani · Orizare",
