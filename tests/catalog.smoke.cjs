@@ -22,6 +22,12 @@ const models = [
       reducedMotion: "reduce",
       viewport: { width: 1440, height: 1000 },
     });
+    const chooseLanguage = async (lang) => {
+      await page.locator(".languages summary").click();
+      await page.locator('.languages [data-lang="' + lang + '"]').click();
+      assert.equal(await page.locator("html").getAttribute("lang"), lang);
+      assert.equal(await page.locator(".languages[open]").count(), 0);
+    };
     const errors = [],
       bad = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -61,8 +67,8 @@ const models = [
       "profilet/profilet-e-tjera.html",
     );
     await noSources();
-    for (const lang of ["sq", "en"]) {
-      await page.locator(`[data-lang="${lang}"]`).click();
+    for (const lang of ["sq", "mk", "de", "en"]) {
+      await chooseLanguage(lang);
       for (const width of [320, 390, 768, 1024, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         assert.equal(
@@ -102,8 +108,8 @@ const models = [
     assert.equal(await page.locator("h1").count(), 1);
     assert.equal(await page.locator(".profile-detail h2").count(), 5);
     await noSources();
-    for (const lang of ["sq", "en"]) {
-      await page.locator(`[data-lang="${lang}"]`).click();
+    for (const lang of ["sq", "mk", "de", "en"]) {
+      await chooseLanguage(lang);
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         assert.equal(
@@ -153,8 +159,8 @@ const models = [
           ? "../profilet/" + models[i + 1][0] + ".html"
           : "../index.html#profilet",
       );
-      for (const lang of ["sq", "en"]) {
-        await page.locator(`[data-lang="${lang}"]`).click();
+      for (const lang of ["sq", "mk", "de", "en"]) {
+        await chooseLanguage(lang);
         assert((await page.title()).includes(name));
         for (const width of [320, 1440]) {
           await page.setViewportSize({ width, height: 900 });
@@ -221,7 +227,7 @@ const models = [
     assert(message.includes("Kömmerling 88 MD"));
     assert(message.includes("Quantity: 4"));
     assert(!message.includes("undefined"));
-    await page.locator('[data-lang="sq"]').click();
+    await chooseLanguage("sq");
     await page.setViewportSize({ width: 390, height: 844 });
     await page
       .locator("#profilet")

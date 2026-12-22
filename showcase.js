@@ -4,18 +4,6 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = t => Math.max(0, Math.min(1, t));
 
-  // Localise accessible labels without replacing buttons or losing focus.
-  const labels = all("[data-label-en], [data-alt-en]").map(node => {
-    const attr = node.hasAttribute("data-label-en") ? "aria-label" : "alt";
-    return { node, attr, sq: node.getAttribute(attr), en: node.dataset.labelEn || node.dataset.altEn };
-  });
-  function localise() {
-    const en = document.documentElement.lang === "en";
-    labels.forEach(item => item.node.setAttribute(item.attr, en ? item.en : item.sq));
-  }
-  localise();
-  document.addEventListener("languagechange", localise);
-
   // Keep native horizontal gestures and drive the same strip with page scroll.
   const gallery = one("#koleksioni");
   const stage = one(".gallery-stage");

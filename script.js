@@ -19,7 +19,7 @@ nav
   .querySelectorAll("a")
   .forEach((a) => a.addEventListener("click", closeMenu));
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && nav.classList.contains("open")) {
+  if (!e.defaultPrevented && e.key === "Escape" && nav.classList.contains("open")) {
     closeMenu();
     menu.focus();
   }
@@ -65,15 +65,18 @@ $("#inquiryForm").addEventListener("submit", (e) => {
     phone.focus();
     return;
   }
-  const en = document.documentElement.lang === "en";
+  const lang = document.documentElement.lang;
   const value = (id) => {
     const field = $("#" + id);
     if (field.value && field.tagName === "SELECT")
       return field.selectedOptions[0].textContent.trim();
     return field.value.trim();
   };
-  const fields = en
-    ? [
+  const subject = LaniLocale.text("quote_subject");
+  const fields = lang === "mk" || lang === "de"
+    ? ["name","phone","city","service","width","height","notes","quantity","finish","glazing","project_type"]
+        .map(key => LaniLocale.text(key).replace(/\s*\*$/, ""))
+    : lang === "en" ? [
         "Name",
         "Phone",
         "City",
@@ -113,14 +116,14 @@ $("#inquiryForm").addEventListener("submit", (e) => {
     "userProject",
   ];
   const message =
-    (en ? "QUOTE REQUEST" : "KËRKESË PËR OFERTË") +
+    subject.toUpperCase() +
     " — LANI KOMPANI\n\n" +
     ids.map((id, i) => fields[i] + ": " + (value(id) || "—")).join("\n");
   if (e.submitter?.dataset.channel === "email") {
     location.href =
       "mailto:lanikompani5@gmail.com?subject=" +
       encodeURIComponent(
-        (en ? "Quote request: " : "Kërkesë për ofertë: ") + value("userName"),
+        subject + ": " + value("userName"),
       ) +
       "&body=" +
       encodeURIComponent(message);

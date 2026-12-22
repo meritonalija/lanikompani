@@ -9,9 +9,9 @@
     const root = $("#profileCards");
     const open = new Set([...root.querySelectorAll(".profile-technical[open]")]
       .map(node => node.closest("article").id));
-    const en = document.documentElement.lang === "en";
+    const lang = document.documentElement.lang;
     root.innerHTML = featured.map(p => view.render(p, {
-      en, technicalOpen: open.has("profile-" + p.id),
+      lang, technicalOpen: open.has("profile-" + p.id),
     })).join("");
 
     // Keep the same reference images, highlights and data as the detail pages.
@@ -22,7 +22,7 @@
       const title = card.querySelector("h3");
       const quote = card.querySelector(".profile-quote");
       specs.querySelector("summary").after(card.querySelector(".profile-feature-list"));
-      specs.querySelector("summary span").textContent = en ? "Specifications" : "Të dhënat teknike";
+      specs.querySelector("summary span").textContent = LaniLocale.text("specs");
       quote.setAttribute("aria-label", quote.textContent.trim() + " · " + view.name(p));
       picture.querySelector(".cutaway-zoom").remove();
       picture.insertAdjacentHTML("afterbegin",

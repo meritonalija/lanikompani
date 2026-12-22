@@ -13,20 +13,27 @@
       : [];
   if (!visibleProfiles.length) return;
   const breakpoint = matchMedia("(min-width:801px)");
-  function render() {
-    const en = document.documentElement.lang === "en";
+  function render(event) {
+    const lang = document.documentElement.lang;
+    const expanded = new Map(Array.from(
+      document.querySelectorAll("#profilePageContent article"),
+      el => [el.id, el.querySelector(".profile-technical")?.open],
+    ));
     document.getElementById("profilePageContent").innerHTML = visibleProfiles
       .map((p) =>
         view.render(p, {
-          en,
+          lang,
           assetPrefix: "../",
-          technicalOpen: breakpoint.matches,
+          technicalOpen: event ? (expanded.get("profile-" + p.id) ?? breakpoint.matches) : breakpoint.matches,
           quoteHref: `../index.html?profile=${encodeURIComponent(p.id)}#oferte`,
           heading: collection ? "h2" : "h1",
         }),
       )
       .join("");
-    document.title = `${collection ? (en ? "Other PVC profiles" : "Profilet e tjera PVC") : view.name(profile)} | LANI KOMPANI`;
+    document.title = `${collection ? LaniLocale.text("other_profiles_page_title") : view.name(profile)} | LANI KOMPANI`;
+    const meta = document.querySelector('meta[name="description"]');
+    if (collection) meta.content = view.collectionDescription(lang);
+    else meta.content = view.describe(profile, lang);
   }
   document.addEventListener("languagechange", render);
   breakpoint.addEventListener("change", (event) =>
